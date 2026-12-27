@@ -1,0 +1,27 @@
+# Run `ghostty +show-config --default --docs` to view all available config
+# options and their default values. Each config is detailed
+# https://ghostty.org/docs/config. `ctrl+shift+,` to reload config.
+
+# put tabs in the title bar.
+gtk-titlebar-style = tabs
+# narrow tabs.
+gtk-wide-tabs = false
+# don't cast a shadow from the toolbar onto the content.
+gtk-toolbar-style = flat
+
+theme = GitHub Light Default
+
+# bell: play GNOME's alert sound only, with no notification or 🔔 in the title.
+#bell-features = system,no-attention,no-title
+# open in home when launched fresh (eg Super+T); new windows from a window still inherit its folder.
+working-directory = home
+
+# starting size of new windows, in cells.
+window-width = 96
+window-height = 40
+
+# delete a word forward by sending Alt+D, since Claude Code's prompt deletes only a character on Ctrl+Delete.
+keybind = ctrl+delete=esc:d
+# fullscreen on F11, freeing Ctrl+Enter for Claude Code, where it sends right away.
+keybind = ctrl+enter=unbind
+keybind = f11=toggle_fullscreen
