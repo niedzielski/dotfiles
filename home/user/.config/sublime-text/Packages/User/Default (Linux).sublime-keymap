@@ -9,5 +9,6 @@
    "command": "toggle_setting",
    "args": {"setting": "draw_centered"}
   },
-  { "keys": ["ctrl+i", "ctrl+s"], "command": "invert_selection" }
+  { "keys": ["ctrl+i", "ctrl+s"], "command": "invert_selection" },
+  {"keys": ["alt+z"], "command": "toggle_setting", "args": {"setting": "word_wrap"}}
 ]
