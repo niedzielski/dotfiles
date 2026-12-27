@@ -1,11 +1,11 @@
 {
 	"color_scheme": "Packages/User/Espresso Soda.tmTheme",
-	"theme": "Default.sublime-theme",
-	// Shrink the title bar a little.
+	"theme": "Adaptive.sublime-theme",
+	// shrink the title bar a little.
   "gtk_client_side_window_decorations": false,
 	"soda_classic_tabs": true,
 	"draw_white_space": ["all_tabs", "selection", "trailing", "isolated"],
-	"font_size": 10,
+	"font_size": 12,
 	"translate_tabs_to_spaces": true,
 	"tab_size": 2,
 	"rulers": [80],
@@ -17,5 +17,6 @@
 		"oidoid",
 		"niedzielski",
 		"stephen",
-	]
+	],
+  "themed_title_bar": true,
 }

@@ -1,0 +1,27 @@
+// Documentation at https://www.sublimetext.com/docs/themes.html
+{
+  "variables":
+  {
+  },
+  "rules":
+  // make focused list items stand out.
+  [
+    {
+      "class": "quick_panel_row",
+      "attributes": ["selected"],
+      "layer0.tint": [184, 184, 184],
+      "layer0.opacity": 1.0
+    },
+    {
+      "class": "quick_panel_label",
+      "parents": [{"class": "quick_panel_row", "attributes": ["selected"]}],
+      "fg": [0, 0, 0],
+      "bold": true
+    },
+    {
+      "class": "quick_panel_path_label",
+      "parents": [{"class": "quick_panel_row", "attributes": ["selected"]}],
+      "fg": [34, 34, 34]
+    }
+  ]
+}
