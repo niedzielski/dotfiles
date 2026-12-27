@@ -1,0 +1,19 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Ghostty
+Comment=A terminal emulator
+TryExec=/home/user/bin/ghostty
+Exec=/home/user/bin/ghostty --gtk-single-instance=true
+Icon=/home/user/work/oidoid/dotfiles/home/user/.local/share/icons/ghostty.png
+Categories=System;TerminalEmulator;
+Keywords=terminal;tty;pty;
+StartupNotify=true
+StartupWMClass=com.mitchellh.ghostty
+Terminal=false
+Actions=new-window;
+X-GNOME-UsesNotifications=true
+
+[Desktop Action new-window]
+Name=New Window
+Exec=/home/user/bin/ghostty --gtk-single-instance=true
