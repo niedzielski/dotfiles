@@ -1,0 +1,11 @@
+
+# old usr/share/X11/xorg.conf.d/91-pixart-usb-optical-mouse.conf doesn't work in wayland.
+# https://gitlab.gnome.org/GNOME/mutter/-/issues/1387 +
+# look at old pixart xorg.conf and android rules if I need to limit this to one device.
+#ACTION=="add|change", SUBSYSTEM=="input", ATTRS{name}=="*Mouse", ENV{ID_INPUT_TRACKBALL}="1"
+
+# treat all devices classified as mice as trackballs so GNOME exposes
+# trackball-specific settings such as button-based scrolling.
+ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event[0-9]*", ENV{ID_INPUT_MOUSE}=="1", ENV{ID_INPUT_TRACKBALL}="1"
+
+# sudo udevadm control --reload-rules && sudo udevadm trigger
