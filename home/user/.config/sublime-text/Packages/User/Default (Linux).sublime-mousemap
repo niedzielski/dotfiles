@@ -4,7 +4,7 @@
         "count": 1,
         "modifiers": ["ctrl"],
         "press_command": "drag_select",
-        "command": "goto_definition"
+        "command": "open_url_or_goto_definition"
     },
     { "button": "button3", "command": "noop" }
 ]
