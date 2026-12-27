@@ -1,16 +1,16 @@
-" Set the swap dir to a prominent place.
+" set the swap dir to a prominent place.
 se dir=~
 
-" Tabs occupy two characters.
+" tabs occupy two characters.
 se ts=2
 
-" Show typos.
+" show typos.
 se spell
 
-" Use Bash style file tab completion.
+" use Bash style file tab completion.
 se wim=list:longest
 
-" Route middle mouse single, double, triple, and quadruple clicks to left click
+" route middle mouse single, double, triple, and quadruple clicks to left click
 " instead of paste. I frequently click the middle mouse button accidentally.
 map <MiddleMouse>   <LeftMouse>
 im  <MiddleMouse>   <LeftMouse>
@@ -21,13 +21,9 @@ im  <3-MiddleMouse> <LeftMouse>
 map <4-MiddleMouse> <LeftMouse>
 im  <4-MiddleMouse> <LeftMouse>
 
-" Some shortcuts for command mode.
-cm $f <c-r>=expand('%:p')<cr>
-cm $d <c-r>=expand('%:p:h').'/'<cr>
-
-" Search.
-se hls  " Highlight matches.
-se is   " As typed.
-se ic   " Ignore case.
-se scs  " Unless capital(s) are used.
-se nows " And don't wrap back to the top of buffer.
+" search.
+se hls  " highlight matches.
+se is   " as typed.
+se ic   " ignore case.
+se scs  " unless capital(s) are used.
+se nows " and don't wrap back to the top of buffer.
