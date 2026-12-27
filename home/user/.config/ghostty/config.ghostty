@@ -20,6 +20,9 @@ working-directory = home
 window-width = 96
 window-height = 40
 
+# when i reply to a prompt, don't scroll.
+scroll-to-bottom = no-keystroke
+
 # delete a word forward by sending Alt+D, since Claude Code's prompt deletes only a character on Ctrl+Delete.
 keybind = ctrl+delete=esc:d
 # fullscreen on F11, freeing Ctrl+Enter for Claude Code, where it sends right away.
