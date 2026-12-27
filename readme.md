@@ -652,6 +652,8 @@ gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type not
 
 2. `sudo apt install pigz vim`.
 3. Decompress backup: `time tar --extract --file=/media/user/disk/home-2016-01-01-00-00-00-000000000.tar.gz --use-compress-program=pigz && echo ok`.
+4. load GNOME settings from [`gnome.ini`](gnome.ini):
+   `dconf load / < ~/work/oidoid/dotfiles/gnome.ini && echo ok`.
 
 ### APT
 
@@ -812,82 +814,6 @@ sudo apt install sublime-text
 
 - [Dash to Panel](https://extensions.gnome.org/extension/1160/dash-to-panel/)
 
-### UI
-
-```bash
-# Show battery percentage.
-gsettings get org.gnome.desktop.interface show-battery-percentage &&
-gsettings set org.gnome.desktop.interface show-battery-percentage true
-
-# Disable bell.
-gsettings get org.gnome.desktop.wm.preferences audible-bell &&
-gsettings set org.gnome.desktop.wm.preferences audible-bell false
-
-# Allow file trees to be show inline.
-gsettings get org.gnome.nautilus.list-view use-tree-view &&
-gsettings set org.gnome.nautilus.list-view use-tree-view true
-
-# Set the default file zoom to medium.
-gsettings get org.gnome.nautilus.list-view default-zoom-level &&
-gsettings set org.gnome.nautilus.list-view default-zoom-level medium
-
-# Set the file columns.
-gsettings get org.gnome.nautilus.list-view default-column-order &&
-gsettings set org.gnome.nautilus.list-view default-column-order "['name', 'detailed_type', 'date_created', 'date_modified_with_time', 'date_accessed', 'size']" &&
-gsettings get org.gnome.nautilus.list-view default-visible-columns &&
-gsettings set org.gnome.nautilus.list-view default-visible-columns "['name', 'detailed_type', 'date_created', 'date_modified_with_time', 'date_accessed', 'size']"
-
-# Sort folders before files.
-
-# Don't remember recent files and hide the recent files tab in Nautilus.
-gsettings get org.gnome.desktop.privacy remember-recent-files &&
-gsettings set org.gnome.desktop.privacy remember-recent-files false
-
-# Always show the file location bar instead of the descendent GUI.
-gsettings get org.gnome.nautilus.preferences always-use-location-entry &&
-gsettings set org.gnome.nautilus.preferences always-use-location-entry true
-
-# Show hidden files.
-gsettings get org.gnome.nautilus.preferences show-hidden-files &&
-gsettings set org.gnome.nautilus.preferences show-hidden-files true
-
-# Never search subfolders.
-gsettings get org.gnome.nautilus.preferences recursive-search
-gsettings set org.gnome.nautilus.preferences recursive-search never
-
-# Never search apps and other providers.
-gsettings get org.gnome.desktop.search-providers disable-external &&
-gsettings set org.gnome.desktop.search-providers disable-external true
-
-# Manually turn off all search locations.
-
-# IDK
-gsettings get com.canonical.Unity.Lenses always-search &&
-gsettings set com.canonical.Unity.Lenses always-search  "['applications.scope']" &&
-gsettings get com.canonical.Unity.Lenses home-lens-default-view &&
-gsettings set com.canonical.Unity.Lenses home-lens-default-view "['applications.scope']"  &&
-gsettings get com.canonical.Unity.Lenses home-lens-priority &&
-gsettings set com.canonical.Unity.Lenses home-lens-priority "['files.scope']"
-
-# Disable hot corner.
-gsettings get org.gnome.desktop.interface enable-hot-corners &&
-gsettings set org.gnome.desktop.interface enable-hot-corners false
-
-# Pin favorite programs to the dock.
-gsettings get org.gnome.shell favorite-apps &&
-gsettings set org.gnome.shell favorite-apps "['org.gnome.Nautilus.desktop', 'chromium.desktop', 'deadbeef.desktop', 'sublime_text.desktop', 'codium.desktop', 'org.gnome.Terminal.desktop', 'aseprite.desktop', 'com.github.johnfactotum.Foliate.desktop']"
-```
-
-# Disable application grouping in tab carousel.
-gsettings get org.gnome.desktop.wm.keybindings switch-windows-backward &&
-gsettings set org.gnome.desktop.wm.keybindings switch-windows-backward "['<Shift><Super>Tab']" &&
-gsettings get org.gnome.desktop.wm.keybindings switch-windows &&
-gsettings set org.gnome.desktop.wm.keybindings switch-windows "['<Super>Tab']"
-
-# Limit window switcher carousel entries to current workspace.
-gsettings get org.gnome.shell.app-switcher current-workspace-only &&
-gsettings set org.gnome.shell.app-switcher current-workspace-only true
-
 ### Keybindings
 
 ```bash
@@ -897,35 +823,7 @@ gsettings set org.gnome.shell.app-switcher current-workspace-only true
 echo options hid_apple fnmode=2 swap_opt_cmd=1 |
 sudo tee -a /etc/modprobe.d/hid_apple.conf
 sudo update-initramfs -u
-
-# Disable middle click to paste.
-gsettings get org.gnome.desktop.interface gtk-enable-primary-paste &&
-gsettings set org.gnome.desktop.interface gtk-enable-primary-paste false
-
-# Enable tap-to-click. The trackpad is too stiff.
-gsettings get org.gnome.desktop.peripherals.touchpad tap-to-click && gsettings set org.gnome.desktop.peripherals.touchpad tap-to-click true
-
-# Middle-clicking titlebar toggles vertical fill.
-gsettings get org.gnome.desktop.wm.preferences action-middle-click-titlebar &&
-gsettings set org.gnome.desktop.wm.preferences action-middle-click-titlebar toggle-maximize-vertically
-
-# Set super-T to open terminal.
 ```
-
-### Meld
-
-```bash
-gsettings get org.gnome.meld indent-width &&
-gsettings set org.gnome.meld indent-width 2
-
-gsettings get org.gnome.meld highlight-syntax &&
-gsettings set org.gnome.meld highlight-syntax true
-```
-
-### Tweaks
-
-- Set monospace text to Bitstream Vera Sans Mono Roman size 13
-- Add weekday to top bar and change time format to 12h
 
 ### MakeMKV
 
@@ -978,42 +876,6 @@ sensors -u
 sudo usermod -aG docker user
 ```
 
-### Terminal
-
-```bash
-# Clone the default profile as "Default".
-
-profile=$(gsettings get org.gnome.Terminal.ProfilesList default)
-profile=${profile:1:-1}
-
-# Do not limit scrollback.
-gsettings get org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:$profile/ scrollback-unlimited &&
-gsettings set org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:$profile/ scrollback-unlimited true
-
-# Disable bell.
-gsettings get org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:$profile/ audible-bell &&
-gsettings set org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:$profile/ audible-bell false
-
-# Set default size to 96x48.
-gsettings get org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:$profile/ default-size-columns &&
-gsettings set org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:$profile/ default-size-columns 96
-gsettings get org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:$profile/ default-size-rows &&
-gsettings set org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:$profile/ default-size-rows 48
-
-gsettings get org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:$profile/ font &&
-gsettings set org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:$profile/ font 'Bitstream Vera Sans Mono 10'
-```
-
-### Image Viewer (eog)
-
-```bash
-# Keep it pixelated.
-gsettings get org.gnome.eog.view extrapolate &&
-gsettings set org.gnome.eog.view extrapolate false
-gsettings get org.gnome.eog.view interpolate &&
-gsettings set org.gnome.eog.view interpolate false
-```
-
 ### DeaDBeeF
 
 - Enable GTK3 theme.
@@ -1028,14 +890,6 @@ gsettings set org.gnome.eog.view interpolate false
 - Add user icon.
 
 ```bash
-# Enable location services.
-gsettings get org.gnome.system.location enabled &&
-gsettings set org.gnome.system.location enabled true
-
-# Set lock screen delay to 10 min.
-gsettings get org.gnome.desktop.session idle-delay &&
-gsettings set org.gnome.desktop.session idle-delay 600
-
 # Disable tracker-miner file indexer.
 systemctl --user mask tracker-extract-3.service tracker-miner-fs-3.service tracker-miner-rss-3.service tracker-writeback-3.service tracker-xdg-portal-3.service tracker-miner-fs-control-3.service
 gsettings get org.freedesktop.Tracker3.Miner.Files enable-monitors && gsettings set org.freedesktop.Tracker3.Miner.Files enable-monitors false
