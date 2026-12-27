@@ -103,6 +103,4 @@ alias p=pushd
 
 eval "$(zoxide init --cmd j bash)"
 
-eval "$(deno completions bash)"
-
 [[ -f ~/.bashrc_private ]] && . ~/.bashrc_private
