@@ -11,8 +11,9 @@ gtk-toolbar-style = flat
 
 theme = GitHub Light Default
 
-# bell: play GNOME's alert sound only, with no notification or 🔔 in the title.
-#bell-features = system,no-attention,no-title
+# bell: play GNOME's alert sound, show 🔔 in the title, and add a border until;
+# no popup.
+bell-features = system,no-attention,title,border
 # open in home when launched fresh (eg Super+T); new windows from a window still inherit its folder.
 working-directory = home
 
