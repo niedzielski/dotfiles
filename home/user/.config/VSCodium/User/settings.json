@@ -1,52 +1,36 @@
 {
-  // "typescript.disableAutomaticTypeAcquisition": true,
-  "editor.tabSize": 2,
-  "editor.insertSpaces": true,
-  "editor.fontSize": 12,
-  "window.zoomLevel": 2,
-  "workbench.colorTheme": "Default Light Modern",
+//  "terminal.integrated.gpuAcceleration": "off",
+  "telemetry.telemetryLevel": "off",
+  // ui.
+  // "workbench.colorTheme": "Light Modern",
+  // "workbench.colorTheme": "Default Light Modern",
+  "window.density.layout": "compact",
+  // to-do: customize or remove.
+  "workbench.sizeCustomizations": {
+    "panels.cornerRadius": 8,
+    "panels.spacing": 12,
+    "agentsWindow.chatPanels.cornerRadius": 4
+  },
+  "workbench.colorTheme": "Light 2026",
+  "editor.fontFamily": "DejaVu Sans Mono",
   "editor.minimap.enabled": false,
-  "editor.formatOnSave": true,
-  "workbench.activityBar.location": "top",
   "editor.rulers": [
     80
   ],
-  "references.preferredLocation": "view",
-    // no snippets in completion menu like `#region`.
-  "editor.snippetSuggestions": "none",
-  // "editor.suggest.showKeywords": false, this breaks completion. causes `this` to complete `thiRANDOMTHINGINWITHTHATPREFIX` even though I don't tab.
-  "window.titleBarStyle": "custom",
-  "workbench.editor.tabSizing": "shrink",
-  // no middle click paste.
-  "editor.selectionClipboard": false,
-  // "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "prettier.requireConfig": true,
-  // Don't show abc suggestions in autocomplete. These are extremely noisy,
-  // often misleading, 99.9% of the time useless.
-  "editor.suggest.showWords": false,
-  "editor.wordBasedSuggestions": "off",
-  "javascript.suggest.names": false,
-  "javascript.updateImportsOnFileMove.enabled": "always",
-  "typescript.updateImportsOnFileMove.enabled": "always",
-  "javascript.suggest.autoImports": true,
-  "typescript.suggest.autoImports": true,
-  "editor.codeActionsOnSave": {
-    "source.fixAll": "explicit",
-    "source.fixAll.biome": "explicit",
-    "source.fixAll.eslint": "explicit",
-    "source.fixAll.stylelint": "explicit",
-    "source.fixAll.ts": "explicit",
-    // "source.removeUnused.ts": "explicit", this can delete code
-    "source.addMissingImports.ts": "always",
-    "source.addMissingImports": "always",
-    "source.removeUnusedImports": "explicit",
-    // "source.organizeImports": "explicit",
-    "quickfix.biome": "explicit",
-    // "source.organizeImports.biome": "explicit"
-  },
-  "typescript.tsdk": "node_modules/typescript/lib",
-
-  // Never peek.
+  "editor.tabSize": 2,
+  "editor.lineNumbers": "off",
+  "editor.renderWhitespace": "selection",
+  // "editor.codeLensFontSize": 5,
+  // move big dumb icons to small toolbelt.
+  "workbench.activityBar.location": "top",
+  "terminal.integrated.enableMultiLinePasteWarning": "never",
+  // notify even if focused.
+  "chat.notifyWindowOnResponseReceived": "always",
+  "chat.notifyWindowOnConfirmation": "always",
+  // i don't understand how the world is using AI. stacking changes is a
+  // miserable unreadable christmas tree.
+  "chat.editing.autoAcceptDelay": 1,
+  // never peek.
   "editor.gotoLocation.multipleTypeDefinitions": "goto",
   "editor.gotoLocation.multipleReferences": "goto",
   "editor.gotoLocation.multipleImplementations": "goto",
@@ -54,53 +38,66 @@
   "editor.gotoLocation.multipleDeclarations": "goto",
   "testing.automaticallyOpenPeekView": "never",
   "gopls": {
+    "templateExtensions": [
+      "gotmpl"
+    ], // insane nondefault.
+    "ui.semanticTokens": true, // for Go template syntax highlihgting.
     "ui.navigation.importShortcut": "Definition"
   },
-  // Don't show typos in the problem pane.
-  "cSpell.diagnosticLevel": "Hint",
-  "files.associations": {
-    "*.glsl.ts": "glsl",
-    "*.make": "makefile",
-    // always allow comments
-    "*.json": "jsonc"
-  },
-  "workbench.startupEditor": "none",
-  "svelte.enable-ts-plugin": true,
-  // Always restore prior state.
-  "window.restoreWindows": "preserve",
-  "go.toolsManagement.autoUpdate": true,
-  "cSpell.userWords": [
-    "Devvit",
-    "Hitbox",
-    "hitboxes",
-    "Millis",
-    "Niedzielski",
-    "nonsquare",
-    "oidoid",
-    "spritesheet",
-    "tileset",
-    "tilesheet",
-    "Voronoi"
-  ],
-  // "typescript.reportStyleChecksAsWarnings": false,
-  // "search.smartCase": true,
-  // "js/ts.implicitProjectConfig.checkJs": true,
-  // "debug.openDebug": "neverOpen",
-  // "search.useGlobalIgnoreFiles": true,
-  // "typescript.implementationsCodeLens.enabled": true,
-  "[markdown]": {
-    "cSpell.diagnosticLevel": "Error"
-  },
-  "[plaintext]": {
-    "cSpell.diagnosticLevel": "Error",
-    "editor.wordBasedSuggestions": "off",
-    "editor.quickSuggestions": {
-      "comments": "off",
-      "strings": "off",
-      "other": "off"
+  "window.commandCenter": true, // i think this is the default in Insiders.
+  // disable filename hover card in terminal when hovering over links.
+  // "terminal.integrated.showLinkHover": false,
+  "workbench.notifications.position": "bottom-left",
+  "editor.selectionClipboard": false, // no middle click paste.
+  "workbench.editor.pinnedTabSizing": "shrink",
+  "workbench.editor.tabSizing": "shrink",
+  "workbench.experimental.modernUIEditorTabStyle": "pill",
+  "window.restoreWindows": "preserve", // always restore prior state.
+  // agents.
+  // "chat.agent.maxRequests": 10000,
+  // sandbox by default.
+  "chat.agent.sandbox.enabled": "on",
+  // allow agents to interact with integrated browser.
+  "workbench.browser.enableChatTools": true,
+  // "chat.tools.terminal.outputLocation": "chat",
+  "github.copilot.chat.copilotMemory.enabled": true,
+  "chat.tools.terminal.autoApprove": {
+    "npx tsc": true,
+    "gofmt": true,
+    "/^go build \\./\\.\\.\\.$/": {
+      "approve": true,
+      "matchCommandLine": true
     },
-    "editor.wordWrap": "on"
+    "go": true,
+    "nvm": true,
+    "yarn": true,
+    "node": true,
   },
+  // Codex.
+  "chat.agentHost.codexAgent.enabled": true,
+  "chat.editor.codex.preferAgentHost": true,
+  // BYOK.
+  "chat.agentHost.byokModels.enabled": true,
+  "chat.defaultToCopilotHarness": false,
+  "chat.editor.preferCopilotHarness": false,
+  // agent can use host browser.
+  "chat.agentHost.browserUse.enabled": true,
+  // dev container.
+  "dev.containers.stateVolume.enabled": true,
+  // keep chats across rebuilds.
+  "chat.agentHost.devContainer.stateVolume.enabled": true,
+  // editor mutations.
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "editor.formatOnSave": true,
+  // typescript.
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+  "biome.requireConfiguration": true,
+  "biome.suggestInstallingGlobally": false,
+  "prettier.requireConfig": true,
+  "js/ts.tsserver.maxMemory": 4096,
+  "js/ts.referencesCodeLens.enabled": true,
+  "js/ts.referencesCodeLens.showOnAllFunctions": true,
   "lit-plugin.strict": true,
   "lit-plugin.rules.no-missing-element-type-definition": "error",
   "lit-plugin.rules.no-unknown-event": "error",
@@ -116,73 +113,183 @@
   "lit-plugin.rules.no-unknown-property": "error",
   "lit-plugin.rules.no-unknown-slot": "error",
   "lit-plugin.rules.no-unknown-tag-name": "error",
-  "typescript.referencesCodeLens.enabled": true,
-  "typescript.referencesCodeLens.showOnAllFunctions": true,
-  "deno.codeLens.references": true,
-  "deno.codeLens.referencesAllFunctions": true,
-  "terminal.integrated.enableFileLinks": "on"
-  // "lit-plugin.logging": "verbose",
-  // "editor.unfoldOnClickAfterEndOfLine": true,
-  // // "eslint.format.enable": true,
-  // "eslint.validate": [
-  //   "javascript",
-  //   "javascriptreact",
-  //   "javascriptvue",
-  //   "typescript",
-  //   "typescriptreact",
-  //   "typescriptvue"
-  // ],
-  // "eslint.codeAction.disableRuleComment": {},
-  // "editor.renderWhitespace": "trailing",
-  // "workbench.editor.pinnedTabSizing": "shrink",
-  //
-  // "typescript.referencesCodeLens.showOnAllFunctions": true,
-  // "javascript.referencesCodeLens.showOnAllFunctions": true,
-  // "editor.codeLensFontSize": 5,
-  // "editor.stickyTabStops": true,
-  // "js/ts.implicitProjectConfig.strictNullChecks": true,
-  // "editor.lineNumbers": "off",
-  // "editor.selectionClipboard": false,
-  // "typescript.enablePromptUseWorkspaceTsdk": true,
-  // "typescript.tsdk": "node_modules/typescript/lib",
-  // "editor.bracketPairColorization.enabled": true,
-  // "workbench.tree.indent": 12,
-  // "editor.fontFamily": "DejaVu Sans Mono",
-  // //"explorer.excludeGitIgnore": true,
-  // "cSpell.customDictionaries": {
-  //   "custom-dictionary-user": {
-  //     "name": "custom-dictionary-user",
-  //     "path": "~/.cspell/custom-dictionary-user.txt",
-  //     "addWords": true,
-  //     "scope": "user"
-  //   }
-  // },
-  // "window.commandCenter": true,
-  // "go.survey.prompt": false,
-  "deno.codeLens.testArgs": [
-    "--allow-read"
-  ],
-  "typescript.tsserver.maxTsServerMemory": 4096,
-  "workbench.tree.enableStickyScroll": true,
-  "prisma.showPrismaDataPlatformNotification": false,
-  "typescript.preferences.preferTypeOnlyAutoImports": true,
-  "continue.telemetryEnabled": false,
-  "typescript.preferences.importModuleSpecifierEnding": "js",
-  "javascript.preferences.importModuleSpecifierEnding": "js",
-  "chat.commandCenter.enabled": false,
-  "cursor.composer.shouldChimeAfterChatFinishes": true,
-  // "deno.suggest.imports.hosts": {
-  //   "https://deno.land": true
-  // },
+  // json.
+  "json.schemaDownload.trustedDomains": {
+    "https://schemastore.azurewebsites.net/": true,
+    "https://raw.githubusercontent.com/microsoft/vscode/": true,
+    "https://raw.githubusercontent.com/devcontainers/spec/": true,
+    "https://www.schemastore.org/": true,
+    "https://json.schemastore.org/": true,
+    "https://json-schema.org/": true,
+    "https://developer.microsoft.com/json-schemas/": true,
+    "https://developers.reddit.com/": true,
+    "https://raw.githubusercontent.com/": true,
+    "https://biomejs.dev/": true,
+    "https://biomejs.dev": true
+  },
+  // go.
+  "go.survey.prompt": false,
+  // "go.toolsManagement.autoUpdate": true,
   // "go.coverOnTestPackage": false,
   // "go.enableCodeLens": {
   //   "runtest": false
   // },
-  // "javascript.suggest.completeFunctionCalls": true,
-  // "deno.suggest.completeFunctionCalls": true,
-  // "terminal.integrated.shellIntegration.suggestEnabled": true,
-  // "typescript.suggest.completeFunctionCalls": true,
-  "window.commandCenter": true,
-  "biome.suggestInstallingGlobally": false,
-  "biome.requireConfiguration":true
+  // english.
+  "cSpell.customDictionaries": {
+    "custom-dictionary-user": {
+      "name": "custom-dictionary-user",
+      "path": "~/.cspell/dictionary.text",
+      "addWords": true,
+      "scope": "user"
+    }
+  },
+  "cSpell.diagnosticLevel": "Hint", // don't show typos in the problem pane.
+  "[markdown]": {
+    "cSpell.diagnosticLevel": "Error",
+    "editor.wordBasedSuggestions": "off",
+    "editor.quickSuggestions": {
+      "comments": "off",
+      "strings": "off",
+      "other": "off"
+    },
+    "editor.wordWrap": "on"
+  },
+  "[plaintext]": {
+    "cSpell.diagnosticLevel": "Error",
+    "editor.wordBasedSuggestions": "off",
+    "editor.quickSuggestions": {
+      "comments": "off",
+      "strings": "off",
+      "other": "off"
+    },
+    "editor.wordWrap": "on"
+  },
+  "files.associations": {
+    "*.gotmpl": "gotmpl", // insane nondefault.
+    // "*.glsl.ts": "glsl",
+    // "*.frag.ts": "glsl",
+    // "*.vert.ts": "glsl",
+    // always allow comments
+    "*.json": "jsonc",
+    "*.make": "makefile"
+  },
+  // Claude's repo copies. hides them from the explorer and search.
+  "files.exclude": {
+    "**/.claude/worktrees": true
+  },
+  "files.watcherExclude": {
+    "**/.claude/worktrees/**": true
+  },
+  // git.
+  "git.addAICoAuthor": "off",
+  "extensions.allowed": {
+    "*": true,
+    "eriklynd": false
+  },
+  "window.autoDetectColorScheme": false,
+  "go.toolsManagement.autoUpdate": true,
+  "chat.viewSessions.orientation": "stacked",
+  "remote.autoForwardPortsSource": "hybrid",
+  "chat.byokUtilityModelDefault": "mainAgent",
+  "zig.zls.enabled": "on",
+  "chat.titleBar.signIn.enabled": false,
+  "chat.titleBar.openInAgentsWindow.enabled": false,
+  "claudeCode.preferredLocation": "panel",
+  "claudeCode.archiveInactiveSessions": 0,
+  "github.copilot.chat.anthropic.tools.websearch.enabled": true,
+  "chat.tools.urls.autoApprove": {
+    "https://code.visualstudio.com": true,
+    "https://github.com/microsoft/vscode/wiki/*": true,
+    "https://raw.githubusercontent.com": true
+  },
+  "diffEditor.experimental.showMoves": true,
+  "security.promptForLocalFileProtocolHandling": false
+  // "editor.insertSpaces": true,
+  // "editor.fontSize": 12,
+  // "references.preferredLocation": "view",
+  //   // no snippets in completion menu like `#region`.
+  // "editor.snippetSuggestions": "none",
+  // // "editor.suggest.showKeywords": false, this breaks completion. causes `this` to complete `thiRANDOMTHINGINWITHTHATPREFIX` even though I don't tab.
+  //
+  // // Don't show abc suggestions in autocomplete. These are extremely noisy,
+  // // often misleading, 99.9% of the time useless.
+  // "editor.suggest.showWords": false,
+  // "editor.wordBasedSuggestions": "off",
+  // "javascript.suggest.names": false,
+  // "javascript.suggest.autoImports": true,
+  // "typescript.suggest.autoImports": true,
+  // "editor.codeActionsOnSave": {
+  //   "source.fixAll": "explicit",
+  //   "source.fixAll.biome": "explicit",
+  //   "source.fixAll.eslint": "explicit",
+  //   "source.fixAll.stylelint": "explicit",
+  //   "source.fixAll.ts": "explicit",
+  //   // "source.removeUnused.ts": "explicit", this can delete code
+  //   "source.addMissingImports.ts": "always",
+  //   "source.addMissingImports": "always",
+  //   "source.removeUnusedImports": "explicit",
+  //   // "source.organizeImports": "explicit",
+  //   "quickfix.biome": "explicit",
+  //   // "source.organizeImports.biome": "explicit"
+  // },
+  // "workbench.startupEditor": "none",
+  // // "typescript.reportStyleChecksAsWarnings": false,
+  // // "search.smartCase": true,
+  // "js/ts.implicitProjectConfig.checkJs": true,
+  // // "debug.openDebug": "neverOpen",
+  // // "search.useGlobalIgnoreFiles": true,
+  // // "typescript.implementationsCodeLens.enabled": true,
+  // "deno.codeLens.references": true,
+  // "deno.codeLens.referencesAllFunctions": true,
+  // "terminal.integrated.enableFileLinks": "on"
+  // // "editor.unfoldOnClickAfterEndOfLine": true,
+  // // // "eslint.format.enable": true,
+  // // "eslint.validate": [
+  // //   "javascript",
+  // //   "javascriptreact",
+  // //   "javascriptvue",
+  // //   "typescript",
+  // //   "typescriptreact",
+  // //   "typescriptvue"
+  // // ],
+  // // "eslint.codeAction.disableRuleComment": {},
+  // //
+  // //
+  // // "js/ts.implicitProjectConfig.strictNullChecks": true,
+  // // "typescript.enablePromptUseWorkspaceTsdk": true,
+  // // "editor.bracketPairColorization.enabled": true,
+  // // "editor.fontFamily": "DejaVu Sans Mono",
+  // // //"explorer.excludeGitIgnore": true,
+  // // "window.commandCenter": true,
+  // //
+  // "deno.codeLens.testArgs": [
+  //   "--allow-read"
+  // ],
+  // "workbench.tree.enableStickyScroll": true,
+  // "prisma.showPrismaDataPlatformNotification": false,
+  // "typescript.preferences.preferTypeOnlyAutoImports": true,
+  // "typescript.preferences.importModuleSpecifierEnding": "js",
+  // "javascript.preferences.importModuleSpecifierEnding": "js",
+  //
+  // // "deno.suggest.imports.hosts": {
+  // //   "https://deno.land": true
+  // // },
+  // // "javascript.suggest.completeFunctionCalls": true,
+  // // "deno.suggest.completeFunctionCalls": true,
+  // // "terminal.integrated.shellIntegration.suggestEnabled": true,
+  // // "typescript.suggest.completeFunctionCalls": true,
+  //   "chat.edits2.enabled": true,
+  // "chat.tools.terminal.enableAutoApprove": true,
+  // "chat.tools.terminal.autoApprove": {
+  //   "/^cat\\b/": true,
+  //   "/^grep\\b/": true,
+  //   "/^head\\b/": true,
+  //   "/^npx shreddit test\\b/": true,
+  //   "/^npx shreddit build\\b/": false,
+  //   "/^nvm$/": true,
+  //   "/^rm\\b/": false,
+  //   "/^sudo\\b/": false,
+  //   "/^curl\\b/": false,
+  // },
+  // "editor.stickyTabStops": true,
 }
