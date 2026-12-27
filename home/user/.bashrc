@@ -42,8 +42,7 @@ shopt -s histappend
 shopt -s histreedit
 
 # record each line as it is entered
-# to-do: deduplicate repeated commands. `fc -ln -1` yields the last executed command but omits empties.
-PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND;} history -a; fc -ln -1|sed -r \"s%^\s+(.*)%\1⋮\$PWD%\" >> ~/.bash_history_jog"
+PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND;} history -a"
 
 # ------------------------------------------------------------------------------
 # misc options
@@ -70,13 +69,11 @@ shopt -s autocd
 # prompt.
 PS1='\[\e]0;\u@\h:\w\a\]$(prompt $? 1 $COLUMNS)'
 
-
 # input.
 bind '"\e[1;3A":"pushd ..\n"' # alt+up
 bind '"\e[1;3C":"pushd -0\n"' # alt+right
 bind '"\e[1;3B":"popd\n"'     # alt+down
 bind '"\e[1;3D":"pushd +1\n"' # alt+left
-
 
 # ------------------------------------------------------------------------------
 # completion
