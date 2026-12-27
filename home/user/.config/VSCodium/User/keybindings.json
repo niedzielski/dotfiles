@@ -12,10 +12,10 @@
     "key": "ctrl+e",
     "command": "workbench.view.explorer"
   },
-  {
-    "key": "ctrl+shift+e",
-    "command": "-workbench.view.explorer"
-  },
+  // {
+  //   "key": "ctrl+shift+e",
+  //   "command": "-workbench.view.explorer"
+  // },
   {
     "key": "ctrl+;",
     "command": "editor.action.insertSnippet",
@@ -24,14 +24,27 @@
       "snippet": "$CURRENT_MINUTE:$CURRENT_SECOND"
     }
   },
-  {
-    "key": "ctrl+shift+i",
-    "command": "editor.action.sourceAction",
-    "args": {
-        "kind": "source.addMissingImports",
-        "apply": "first"
-    }
-  }
+  // {
+  //   "key": "ctrl+shift+i",
+  //   "command": "editor.action.sourceAction",
+  //   "args": {
+  //     "kind": "source.addMissingImports",
+  //     "apply": "first"
+  //   }
+  // },
+  // {
+  //   "key": "ctrl+alt+s",
+  //   "command": "workbench.action.toggleUnifiedSidebarFromKeyboard",
+  //   "when": "cursor.agentIdeUnification.enabled == true && !isAuxiliaryWindowFocusedContext"
+  // },
+  // {
+  //     "key": "ctrl+i",
+  //     "command": "composerMode.agent"
+  // },
+  // {
+  //   "key": "ctrl+e",
+  //   "command": "composerMode.background"
+  // }
   // { "key": "ctrl+left", "command": "cursorWordPartStartLeft" },
   // { "key": "ctrl+right", "command": "cursorWordPartRight" },
   // { "key": "ctrl+shift+left", "command": "cursorWordPartStartLeftSelect" },
