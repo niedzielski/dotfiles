@@ -5,11 +5,11 @@
 # ex:
 #   cd / && tarpipe /media/user/garden/neptune home
 
-case $- in *i*) :;; *) set -eu; set -o pipefail 2>/dev/null | :;; esac
+case $- in *i*) :;; *) set -euo pipefail;; esac
 
 dep_chk() {
   declare -i err=0
-  dpkg-query -l pv pigz > /dev/null || err=1
+  dpkg-query --list pv pigz > /dev/null || err=1
   return $err
 }
 
@@ -19,28 +19,49 @@ tarpipe() {
   declare o="$1-$(date +%F-%H-%M).tar.gz"
   shift
 
+  if [ -e "$o" ]; then
+    >&2 echo "\"$o\" already exists."
+    return 1
+  fi
+
   echo "output: $o"
   echo "inputs: $*"
 
   declare -i sz=0
-  sz=$(du -bcs "$@"|tail -n1|cut -f1) || :
+  sz=$(du --bytes --total --summarize -- "$@"|tail --lines=1|cut --fields=1) || :
   echo "size: $sz"
 
+  # any failure counts, even tar's exit status 1: a file changed, shrank, or vanished while it was
+  # read. pipefail is set in a subshell since it's off when this file is sourced.
+  declare -i err=0
   time {
-    tar c "$@"|
-    pv -s $sz|
-    pigz -1 > "$o" || :
-    sync
+    (
+      set -o pipefail
+      tar --create -- "$@"|
+      pv --size=$sz|
+      pigz -1 > "$o"
+    ) || err=1
+    sync "$o" || err=1 # with a file, sync reports write errors.
   }
 
-  echo 'back up complete. verifying...'
-  verify "$o"
+  echo 'archive written. verifying…'
+  # drop the copy in memory so that verify reads the drive.
+  dd if="$o" iflag=nocache count=0 status=none || :
+  time verify "$o" || err=1
+
+  if [ $err -ne 0 ]; then
+    >&2 echo 'back up has problems. see the errors above: files may be missing or damaged.'
+    return 1
+  fi
+  echo 'back up complete.'
 }
 
+# lists the archive, which also checks it against the checksum gzip stored in it.
 verify() {
-  time {
-    printf '%s file(s) compressed to %s.' "$(tar tf "$1"|wc -l)" "$(du -h "$1"|cut -f1)"
-  }
+  local count size
+  count="$(set -o pipefail; tar --list --use-compress-program=pigz --file="$1" | wc --lines)" || return 1
+  size="$(du --human-readable "$1" | cut --fields=1)"
+  printf '%s files and folders compressed to %s.\n' "$count" "$size"
 }
 
 case $- in *i*) :;; *) tarpipe "$@";; esac
