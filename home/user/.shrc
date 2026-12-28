@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 
-# consider the present directory and ~/.cd when changing directories
-CDPATH="${CDPATH:-.}:$HOME/bookmarks"
+# consider the present directory and ~/.bookmarks when changing directories
+CDPATH="${CDPATH:-.}:$HOME/.bookmarks"
 
 [ -f ~/.sh_util ] && . ~/.sh_util
 [ -f ~/.sh_aliases ] && . ~/.sh_aliases
