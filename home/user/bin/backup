@@ -24,7 +24,7 @@ destination_stem="${destination_stem:-archive-}"
 
 # Update this destination as needed. I usually just make a new empty
 # archive directory when changing drives like mkdir archive/archive/-null.
-destination_base_dir="${destination_base_dir:-/media/user/daily-2024-05-26/archive}"
+destination_base_dir="${destination_base_dir:-/media/user/archive-5tb/archive}"
 if ! [ -d "$destination_base_dir" ]; then
   >&2 echo "Destination directory, \"$destination_base_dir\", does not exist."
   exit 1
@@ -41,21 +41,28 @@ if ! [ -d "$link_dir" ]; then
 fi
 
 destination_dir="${destination_dir:-${destination_base_dir}/${destination_stem}$(timestamp)}"
+if [ -e "$destination_dir" ]; then
+  >&2 echo "Destination directory, \"$destination_dir\", already exists."
+  exit 1
+fi
+
+# Copy here and rename once done so that an incomplete copy never matches the
+# stem and is never used as the next link directory.
+partial_dir="$(dirname "$destination_dir")/partial-$(basename "$destination_dir")"
 
 # Save locally by default for easy inspection. This directory will be backed up
 # with everything else.
 diagnostics_dir="${diagnostics_dir:-/home/user/tmp/system-diagnostics}"
 
-read -p "Ready to copy from (${source_dirs[*]}), excluding patterns in \"$exclude_from_file\", to \"${destination_dir}\" with hard links to \"$link_dir\". Additionally, a screenshot will be taken immediately and other diagnostics recorded. Execute '#rm -rf \"${destination_dir}\"' if the copy is aborted otherwise the next link directory will be incomplete. <Enter> to continue, <ctrl-c> to abort: "
+read -p "Ready to copy from (${source_dirs[*]}), excluding patterns in \"$exclude_from_file\", to \"${destination_dir}\" with hard links to \"$link_dir\". Additionally, a screenshot will be taken immediately and other diagnostics recorded. Execute '#rm -rf \"${partial_dir}\"' if the copy is aborted. <Enter> to continue, <ctrl-c> to abort: "
 
-mkdir --parents "$destination_dir"
+mkdir --parents "$partial_dir"
 
 mkdir --parents "$diagnostics_dir"
 gnome-screenshot --file="$diagnostics_dir/screenshot.png"
 dpkg --list >| "$diagnostics_dir/dpkg.text" 2>&1
 snap list >| "$diagnostics_dir/snap.text" 2>&1 || :
 code --list-extensions >| "$diagnostics_dir/code.text" 2>&1
-codium --list-extensions >| "$diagnostics_dir/codium.text" 2>&1
 npm -g ls --depth=0 >| "$diagnostics_dir/npm.text" 2>&1 || :
 ghc-pkg list >| "$diagnostics_dir/ghc-pkg.text" 2>&1 || :
 pip freeze >| "$diagnostics_dir/pip.text" 2>&1 || :
@@ -89,6 +96,7 @@ flatpak list --all --columns=all >| "$diagnostics_dir/flatpak.text" 2>&1 || :
 #
 # No deletion since I always copy to a new directory.
 err=0
+errors_file="$(mktemp)"
 time rsync \
   --archive \
   --relative \
@@ -96,11 +104,29 @@ time rsync \
   --link-dest="$link_dir"  \
   --exclude-from="$exclude_from_file" \
   "${source_dirs[@]}" \
-  "$destination_dir" \
+  "$partial_dir" \
+  2> "$errors_file" \
 || err=$?
 
-sync
+sync --file-system "$partial_dir"
 
-mount_dir="$(df --portability "$destination_dir" | tail -1 | cut --delimiter=\  --fields=1)"
+mount_dir="$(df --portability "$partial_dir" | tail -1 | cut --delimiter=\  --fields=1)"
+# 24 only means files vanished during the copy, which is usual for a home in use.
+# 23 means files were skipped. Unreadable files in /etc are usual but a failing
+# disk ends the same way so show what was skipped and ask.
+cat "$errors_file" >&2
+keep=n
+case $err in
+  0|24) keep=y ;;
+  23) read -p "The files above were skipped. Keep this copy as a finished backup? <y/N>: " keep || : ;;
+esac
+rm "$errors_file"
+
+if ! [[ "${keep,,}" =~ ^y(es)?$ ]]; then
+  >&2 echo "The copy is incomplete (exit status=$err). Execute '#rm -rf \"$partial_dir\"' to remove it."
+  exit $err
+fi
+mv --no-target-directory "$partial_dir" "$destination_dir"
+
 echo "The copy is complete (exit status=$err). Execute '#udisksctl unmount -b \"$mount_dir\" && udisksctl power-off -b \"$mount_dir\"' to remove the destination device."
 exit $err
