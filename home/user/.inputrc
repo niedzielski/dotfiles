@@ -1,9 +1,5 @@
 # ctrl-_ is undo.
 
-set input-meta on
-set output-meta on
-set convert-meta off
-
 set bell-style none
 
 set completion-ignore-case on
@@ -17,8 +13,6 @@ set visible-stats on
 set colored-stats on
 set colored-completion-prefix on
 set blink-matching-paren on
-
-set enable-bracketed-paste on
 
 # ctrl-del, ctrl-backspace
 "\e[3;5~": kill-word
