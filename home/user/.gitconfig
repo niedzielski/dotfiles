@@ -4,7 +4,7 @@
 [core]
   attributesfile = ~/.gitattributes
   excludesfile = ~/.gitignore
-  pager = delta --light -s --navigate --commit-style box --tabs 2
+  pager = delta --side-by-side --navigate --commit-style=box --tabs=2
   whitespace = tabwidth=2
 [alias]
   crumb = commit --allow-empty-message -nm ''
@@ -12,15 +12,21 @@
   s = status --find-renames
   # --pickaxe: limit any regexs to the actual content change.
   d = diff --pickaxe-regex --find-copies-harder
-  dc = !git d --cached
-  dt = !git difftool
-  dtc = !git difftool --cached
+  dc = !git -C "${GIT_PREFIX:-.}" d --cached
+  dt = !git -C "${GIT_PREFIX:-.}" difftool
+  dtc = !git -C "${GIT_PREFIX:-.}" difftool --cached
   # --show-pulls: report merge commits too.
-  l = log -C -C --show-pulls
+  l = log -C -C --show-pulls --ext-diff
+  # to-do: show --ext-diff.
   short = rev-parse --short
   # don't use !pwd here since that works whether in a repo or not
   root = rev-parse --show-toplevel
+  showf = diff-tree --no-commit-id --name-only -r # todo: review previous impl
   diff-img = difftool -x 'compare -alpha copy \"$LOCAL\" \"$REMOTE\" png:- | montage -mode concatenate \"$LOCAL\" png:- \"$REMOTE\" png:- | display -title \"$BASE: Local | Diff | Remote\" png:-'
+
+  all = "!f() { eval \"$@\" && echo && git subs \"$@\"; }; f"
+  subs = "!f() { git submodule -q foreach --recursive \"printf \\\"\\$(tput setaf 4)\\$path\\$(tput sgr0)\\\n\\\" && echo && eval \\\"$*\\\" && echo\"; }; f"
+  stats = !git all git s
 
 [protocol]
   version = 2
@@ -56,7 +62,12 @@
   tool = meld # gumtree
   indentHeuristic = true
   algorithm = histogram
-  colorMoved = default
+  colorMoved = plain
+  # instead of using a/ and b/ in the header, use w/ (working dir) and
+  # c/ (commit).
+  mnemonicPrefix = true
+  external = difft
+  renameLimit = 10240
 [diff "img"]
   textconv = exiftool \
     -x ExifToolVersion \
@@ -116,6 +127,10 @@
   autosetupmerge = always
   # on pull, always do a rebase instead of a merge
   autosetuprebase = always
+
+[tag]
+  # sort versions numerically instead of alphabetically.
+  sort = version:refname
 
 [includeIf "hasconfig:remote.*.url:git@github.snooguts.net:*/**"]
   path = ~/work/reddit/.gitconfig
