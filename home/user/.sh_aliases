@@ -22,8 +22,9 @@ if [ -t 0 ] && [ -z "${AI_AGENT:-}${CLAUDECODE:-}" ]; then
   alias rg='rg -SUP --ignore-file ~/.rgignore -. --max-columns=$COLUMNS --max-columns-preview --threads=8'
 fi
 
-# espeak done, notify
+# to-do: espeak done.
 alias doot='play "|sox -np synth .35 sine 440"'
+alias notify='notify-send --urgency=critical --icon=dialog-error-symbolic'
 
 alias m=mv
 
