@@ -12,13 +12,15 @@
   s = status --find-renames
   # d and l use difftastic. it isn't diff.external, which scripts and AI agents
   # would get too. the leading no-op is for tab completion.
+  # --work-tree is for subfolders of linked worktrees, where git would otherwise
+  # take the subfolder for the top.
   # --pickaxe: limit any regexs to the actual content change.
-  d = "!: git diff; git -C \"$GIT_PREFIX\" -c diff.external=difft diff --pickaxe-regex --find-copies-harder"
+  d = "!: git diff; git ${GIT_PREFIX:+--work-tree=\"$PWD\" -C \"$GIT_PREFIX\"} -c diff.external=difft diff --pickaxe-regex --find-copies-harder"
   dc = d --cached
-  dt = !git difftool
-  dtc = !git difftool --cached
+  dt = "!git ${GIT_PREFIX:+--work-tree=\"$PWD\" -C \"$GIT_PREFIX\"} difftool"
+  dtc = dt --cached
   # --show-pulls: report merge commits too.
-  l = "!: git log; git -C \"$GIT_PREFIX\" -c diff.external=difft log -C -C --show-pulls --ext-diff"
+  l = "!: git log; git ${GIT_PREFIX:+--work-tree=\"$PWD\" -C \"$GIT_PREFIX\"} -c diff.external=difft log -C -C --show-pulls --ext-diff"
   # to-do: show --ext-diff.
   short = rev-parse --short
   # don't use !pwd here since that works whether in a repo or not
