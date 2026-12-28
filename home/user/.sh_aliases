@@ -1,35 +1,38 @@
-# aliases compatible with dash, bash3, bash4, bash5, zsh, and fish
+# aliases compatible with dash, bash3, bash4, bash5, and zsh
 
 # alphabetical, do not list . & .., mark directories with a trailing slash, &
 # colored, group directories first
 alias l='\ls -Apv --color=auto --group-directories-first'
 
-alias ls='eza --accessed --all --binary --changed --classify --color-scale --extended --group-directories-first --header --icons --long --modified --smart-group --time-style=iso'
+if [ -t 0 ] && [ -z "${AI_AGENT:-}${CLAUDECODE:-}" ]; then
+  alias cat=bat
+
+  alias cp=cp\ -ai # prompt on overwrite, preserve all
+
+  alias ls='eza --accessed --all --binary --changed --classify --color-scale --extended --group-directories-first --header --icons --long --modified --smart-group --time-style=iso'
+
+  alias mv=mv\ -i # prompt on overwrite
+
+  alias rm=rm\ -i # always prompt
+
+  alias rsync='rsync -aiz --partial-dir=.rsync-partial --partial'
+
+  # smart-case. don't use `--hyperlink-format` as it causes links to open either
+  # in external programs within VSCode or only VSCode from outside of it.
+  alias rg='rg -SUP --ignore-file ~/.rgignore -. --max-columns=$COLUMNS --max-columns-preview --threads=8'
+fi
 
 # espeak done, notify
 alias doot='play "|sox -np synth .35 sine 440"'
 
-alias cp=cp\ -ai # prompt on overwrite, preserve all
-
-alias rm=rm\ -i # always prompt
-
-alias mv=mv\ -i # prompt on overwrite
 alias m=mv
 
 alias c=cd
-
-alias rsync='rsync -aiz --partial-dir=.rsync-partial --partial'
-
-# smart-case. don't use `--hyperlink-format` as it causes links to open either
-# in external programs within VSCode or only VSCode from outside of it.
-alias rg='rg -SUP --ignore-file ~/.rgignore -. --max-columns=$COLUMNS --max-columns-preview --threads=8'
 
 alias recycle=gio\ trash
 
 # todo: if not recursive (-r) add -s?
 alias d='colordiff --speed-large-files --suppress-common-lines -W$COLUMNS -y -p -t --tabsize=2 -d'
-
-alias cat=batcat
 
 alias F='fd --exclude=.git/ --hidden --no-require-git'
 
