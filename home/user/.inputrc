@@ -20,9 +20,12 @@ set blink-matching-paren on
 
 set enable-bracketed-paste on
 
-# c-del, c-backspace
+# ctrl-del, ctrl-backspace
 "\e[3;5~": kill-word
 "\C-h": backward-kill-word
+
+# shift-tab steps through completions.
+"\e[Z": menu-complete
 
 # http://www.ukuug.org/events/linux2003/papers/bash_tips/
 # https://news.ycombinator.com/item?id=11211344
