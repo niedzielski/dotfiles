@@ -69,11 +69,12 @@ shopt -s autocd
 # prompt.
 PS1='\[\e]0;\u@\h:\w\a\]$(prompt $? 1 $COLUMNS)'
 
-# input.
-bind '"\e[1;3A":"pushd ..\n"' # alt+up
-bind '"\e[1;3C":"pushd -0\n"' # alt+right
-bind '"\e[1;3B":"popd\n"'     # alt+down
-bind '"\e[1;3D":"pushd +1\n"' # alt+left
+# input. each cuts what's typed, runs, then pastes it back. extra space so
+# there's always something to cut.
+bind '"\e[1;3A":"\C-e \C-upushd ..\n\C-y\C-?"' # alt+up
+bind '"\e[1;3C":"\C-e \C-upushd -0\n\C-y\C-?"' # alt+right
+bind '"\e[1;3B":"\C-e \C-upopd\n\C-y\C-?"'     # alt+down
+bind '"\e[1;3D":"\C-e \C-upushd +1\n\C-y\C-?"' # alt+left
 
 # ------------------------------------------------------------------------------
 # completion
