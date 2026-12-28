@@ -20,6 +20,8 @@ if [ -f "$HOME/.shrc" ]; then export ENV="$HOME/.shrc"; fi
 #     fi
 # fi
 
+set_path_prepend_dirs "$HOME/bin/binaryen/bin"
+
 # protobuf
 export PROTOC_DIR="$HOME/bin/protoc"
 export PROTOC="$PROTOC_DIR/bin/protoc"
@@ -29,13 +31,11 @@ export PROTOC_INCLUDES="$PROTOC_DIR/include"
 set_path_append_dirs "$HOME/bin/google-cloud-sdk/bin"
 
 # go
-export GOROOT="$HOME/bin/go"
-export GOBIN="$GOROOT/bin"
 export GOPATH="$HOME/.go"
-set_path_prepend_dirs "$GOBIN"
+set_path_prepend_dirs "$HOME/bin/go/bin"
 
 # node
-set_path_prepend_dirs "$HOME/bin/node/bin" # "node_modules/.bin"
+export NX_PARALLEL=$(( 3 * $(grep -c ^processor /proc/cpuinfo) / 4 ))
 
 # android
 export ANDROID="$HOME/bin/android/sdk"
