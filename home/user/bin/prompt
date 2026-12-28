@@ -4,7 +4,10 @@ set -euo pipefail
 status=$1
 escape_nonprinting_chars=$2
 columns=$3
-dir="$(cd "$PWD" && dirs +0 || echo "$PWD")"
+case "$PWD" in
+  "$HOME" | "$HOME"/*) dir="~${PWD#"$HOME"}" ;;
+  *) dir="$PWD" ;;
+esac
 
 esc_tput() {
   local format=%s
@@ -28,5 +31,7 @@ pad() {
 # ~ ──────────────────────────────────────────────────────────────────────────────
 # $ "
 [ ${1:-0} -ne 0 ] && letter=\! || letter=\$
-echo -e "\n$(esc_tput "$2" setaf $(($1 ? 1 : 2)))$(esc_tput "$2" bold)$dir $(pad $columns)\n$letter $(esc_tput "$2" sgr0)"
+printf '\n%s%s%s %s\n%s %s\n' \
+  "$(esc_tput "$2" setaf $(($1 ? 1 : 2)))" "$(esc_tput "$2" bold)" \
+  "$dir" "$(pad $columns)" "$letter" "$(esc_tput "$2" sgr0)"
 exit "$1"
