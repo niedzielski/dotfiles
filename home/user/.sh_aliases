@@ -4,8 +4,7 @@
 # colored, group directories first
 alias l='\ls -Apv --color=auto --group-directories-first'
 
-#alias ls='exa -alFbghmu@ --changed --color-scale --group-directories-first --time-style iso'
-alias ls='eza --accessed --all --long --classify --binary --extended --group --header --modified  --changed --color-scale --group-directories-first --time-style=iso'
+alias ls='eza --accessed --all --binary --changed --classify --color-scale --extended --group-directories-first --header --icons --long --modified --smart-group --time-style=iso'
 
 # espeak done, notify
 alias doot='play "|sox -np synth .35 sine 440"'
@@ -21,8 +20,9 @@ alias c=cd
 
 alias rsync='rsync -aiz --partial-dir=.rsync-partial --partial'
 
-# smart-case
-alias rg='rg -SUP --hyperlink-format=default --ignore-file ~/.rgignore -. --max-columns=$COLUMNS --max-columns-preview --threads=8'
+# smart-case. don't use `--hyperlink-format` as it causes links to open either
+# in external programs within VSCode or only VSCode from outside of it.
+alias rg='rg -SUP --ignore-file ~/.rgignore -. --max-columns=$COLUMNS --max-columns-preview --threads=8'
 
 alias recycle=gio\ trash
 
