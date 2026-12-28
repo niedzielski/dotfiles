@@ -10,13 +10,15 @@
   crumb = commit --allow-empty-message -nm ''
   co = checkout
   s = status --find-renames
+  # d and l use difftastic. it isn't diff.external, which scripts and AI agents
+  # would get too. the leading no-op is for tab completion.
   # --pickaxe: limit any regexs to the actual content change.
-  d = diff --pickaxe-regex --find-copies-harder
-  dc = !git -C "${GIT_PREFIX:-.}" d --cached
-  dt = !git -C "${GIT_PREFIX:-.}" difftool
-  dtc = !git -C "${GIT_PREFIX:-.}" difftool --cached
+  d = "!: git diff; git -C \"$GIT_PREFIX\" -c diff.external=difft diff --pickaxe-regex --find-copies-harder"
+  dc = d --cached
+  dt = !git difftool
+  dtc = !git difftool --cached
   # --show-pulls: report merge commits too.
-  l = log -C -C --show-pulls --ext-diff
+  l = "!: git log; git -C \"$GIT_PREFIX\" -c diff.external=difft log -C -C --show-pulls --ext-diff"
   # to-do: show --ext-diff.
   short = rev-parse --short
   # don't use !pwd here since that works whether in a repo or not
@@ -66,7 +68,6 @@
   # instead of using a/ and b/ in the header, use w/ (working dir) and
   # c/ (commit).
   mnemonicPrefix = true
-  external = difft
   renameLimit = 10240
 [diff "img"]
   textconv = exiftool \
