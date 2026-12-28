@@ -57,7 +57,8 @@ I haven't made much use of its convertible functionality yet.
 There seemed to be able to be a perpetual sale of some sort and I was also able
 to use a partner discount.
 
-I don't use the builtin display when at my desk. I usually have my two monitors connected but leave the drawing tablet off except when illustrating.
+I don't use the builtin display when at my desk. I usually have my two monitors
+connected but leave the drawing tablet off except when illustrating.
 
 ### External GPU
 
@@ -77,8 +78,8 @@ until the load exceeds 300 W. I would replace the fan in it but I don't think
 I've ever heard it turn on and I don't want to risk working near large
 capacitors. The replacement supply is so much smaller than the original and is
 unable to mount to anything so it rests on the thermal pad which I divided in
-half and stacked to align the plug with the opening. I don't think a thermal
-pad is necessary over a piece of appropriately sized metal but it's tacky which
+half and stacked to align the plug with the opening. I don't think a thermal pad
+is necessary over a piece of appropriately sized metal but it's tacky which
 helps keep the unit in place.
 
 I had replaced the side fan with a 12 V
@@ -90,10 +91,9 @@ system would go into thermal shutdown. It worked and it was almost silent but I
 think the system was too hot. It was almost always quite warm and, when in heavy
 use, downright hot.
 
-I replaced the fan with the quietest 5 V fan available but
-it is significantly louder. The system is always quite cool now. Maybe a 140 mm
-would fit. I wish the enclosure had a 12 V PWM (four pin). The GPU fans turn off
-when they can.
+I replaced the fan with the quietest 5 V fan available but it is significantly
+louder. The system is always quite cool now. Maybe a 140 mm would fit. I wish
+the enclosure had a 12 V PWM (four pin). The GPU fans turn off when they can.
 
 The GPU fans blow outward so I had flipped the direction of the side fan to blow
 inward but the GPU doesn't quite cover the air vent so I guessed that the
@@ -106,15 +106,21 @@ and having replaced the supply with such a different one, I suppose all bets are
 off. In both directions, the fans seem to pull in a lot of particulates despite
 resting high on my desk shelf.
 
-I disabled the enclosure LEDs by disconnecting the jumper cable running between the mounted circuit board and the two LED strips. I put black electrical tape over the GPU's AMD LED logo which is always lit. I can hear the side-fan to know when it's on (it turns off when the case is powered but the GPU is unused).
+I disabled the enclosure LEDs by disconnecting the jumper cable running between
+the mounted circuit board and the two LED strips. I put black electrical tape
+over the GPU's AMD LED logo which is always lit. I can hear the side-fan to know
+when it's on (it turns off when the case is powered but the GPU is unused).
 
 ### Peripherals
 
 - [Dell UltraSharp 27 4K USB-C Monitor - U2720Q, 68.4cm (27") (210-AVJV)](https://www.dell.com/en-us/work/shop/ultrasharp-27-4k-usb-c-monitor-u2720q/apd/210-avjv/monitors-monitor-accessories)
-- [Cintiq 16" DTK-1660 pen display](https://101.wacom.com/UserHelp/en/TOC/DTK-1660.html) with [ExpressKey™ remote](https://estore.wacom.com/en-US/expresskey-remote-accessory-us-ack411050.html)
+- [Cintiq 16" DTK-1660 pen display](https://101.wacom.com/UserHelp/en/TOC/DTK-1660.html)
+  with
+  [ExpressKey™ remote](https://estore.wacom.com/en-US/expresskey-remote-accessory-us-ack411050.html)
 - [CalDigit TS4 Dock](https://www.caldigit.com/thunderbolt-station-4)
 - [8BitDo SN30 Pro+](https://www.8bitdo.com/sn30-pro-plus)
-- [CalDigit Thunderbolt 3 cable](http://shop.caldigit.com/us/TBT3-A20B-540) (I have a second Belkin cable but I failed to note the model)
+- [CalDigit Thunderbolt 3 cable](http://shop.caldigit.com/us/TBT3-A20B-540) (I
+  have a second Belkin cable but I failed to note the model)
 - Apple Wired Keyboard (A1243)
 - [Logitech LIFT Graphite mouse](https://www.logitech.com/en-us/products/mice/lift-vertical-ergonomic-mouse.910-006466.html)
 - LX3 Wireless Charging Stand
@@ -168,9 +174,11 @@ fwupdmgr get-devices
 sudo fwupdmgr update
 ```
 
-I had trouble getting fwupd to recognize my 8BitDo SF30 Pro controller and I'm unsure
-if changing the controller's boot mode (maybe L1 + R1 + Start) or using a custom
-fwupdmgr install fixed it. I used [macOS for the SN30 Pro+](https://support.8bitdo.com/firmware-updater.html) ([see issue](https://github.com/fwupd/fwupd/issues/1681)).
+I had trouble getting fwupd to recognize my 8BitDo SF30 Pro controller and I'm
+unsure if changing the controller's boot mode (maybe L1 + R1 + Start) or using a
+custom fwupdmgr install fixed it. I used
+[macOS for the SN30 Pro+](https://support.8bitdo.com/firmware-updater.html)
+([see issue](https://github.com/fwupd/fwupd/issues/1681)).
 
 ### External GPU
 
@@ -241,9 +249,17 @@ lspci -k | grep -EiA3 '3d|vga|video'
 
 #### Stock
 
-With the stock install, both internal and external GPUs seem to work. However, I got very poor actual framerate for applications, WebGL, and games. WebGL ran at about 45 FPS and everything felt sluggish and not snappy. For a heavy game, The Ascent, I could see it hitting the GPU hard in radeontop but it still felt slow. The Ascent also prompted for Vulkan shader compilation each time. Plain desktop apps also seem to use the external GPU according to radeontop.
+With the stock install, both internal and external GPUs seem to work. However, I
+got very poor actual framerate for applications, WebGL, and games. WebGL ran at
+about 45 FPS and everything felt sluggish and not snappy. For a heavy game, The
+Ascent, I could see it hitting the GPU hard in radeontop but it still felt slow.
+The Ascent also prompted for Vulkan shader compilation each time. Plain desktop
+apps also seem to use the external GPU according to radeontop.
 
-I'm unsure what's actually using the external GPU. `radeontop` only works on AMD cards (I tried to test my Intel card using the `--bus` option) and I see the pipe saturation bouncing regularly during normal desktop app usage and totally packed when playing a game. I see 16302M VRAM and 15887M GTT.
+I'm unsure what's actually using the external GPU. `radeontop` only works on AMD
+cards (I tried to test my Intel card using the `--bus` option) and I see the
+pipe saturation bouncing regularly during normal desktop app usage and totally
+packed when playing a game. I see 16302M VRAM and 15887M GTT.
 
 ```bash
 sudo radeontop
@@ -283,11 +299,12 @@ ATTENTION: default value of option vblank_mode overridden by environment.
 303 frames in 5.0 seconds = 60.520 FPS
 ```
 
-Steam steams to detect both cards but only reports the primary GPU, whatever it is. Before all-ways-egpu, I saw the internal Intel card:
+Steam steams to detect both cards but only reports the primary GPU, whatever it
+is. Before all-ways-egpu, I saw the internal Intel card:
 
 ```
 …
-Video Card: 
+Video Card:
 Driver: Intel Mesa Intel(R) Xe Graphics (TGL GT2)
 Driver Version: 4.6 (Compatibility Profile) Mesa 22.3.6
 OpenGL Version: 4.6
@@ -384,11 +401,16 @@ OpenGL ES profile version string: OpenGL ES 3.2 Mesa 22.3.6
 OpenGL ES profile shading language version string: OpenGL ES GLSL ES 3.20
 ```
 
-Hot-plugging works so long as nothing is actively using the GPU, I think. I don't know how to test this so before I un/plug, I close all my programs (which is also good if it crashes).
+Hot-plugging works so long as nothing is actively using the GPU, I think. I
+don't know how to test this so before I un/plug, I close all my programs (which
+is also good if it crashes).
 
 #### all-ways-egpu
 
-In the past, I used [egpu-switcher](https://github.com/hertg/egpu-switcher) for Xorg. I installed and set up [all-ways-egpu](https://github.com/ewagner12/all-ways-egpu) (Wayland) with method 2:
+In the past, I used [egpu-switcher](https://github.com/hertg/egpu-switcher) for
+Xorg. I installed and set up
+[all-ways-egpu](https://github.com/ewagner12/all-ways-egpu) (Wayland) with
+method 2:
 
 ```bash
 git clone https://github.com/ewagner12/all-ways-egpu.git
@@ -446,7 +468,9 @@ Configuration files successfully created. See help for usage information
 # reboot
 ```
 
-After rebooting, my external GPU was the primary and all games and apps felt silky smooth except my WebGL games which all performed better but still frequently drop frames and bounce around between 55-58 FPS.
+After rebooting, my external GPU was the primary and all games and apps felt
+silky smooth except my WebGL games which all performed better but still
+frequently drop frames and bounce around between 55-58 FPS.
 
 ![devtools](devtools-perf.png)
 
@@ -454,7 +478,8 @@ After rebooting, my external GPU was the primary and all games and apps felt sil
 sudo radeontop
 ```
 
-`glxgears` at full screen bumps the graphics pipe up to about 5% vsync and 100% without:
+`glxgears` at full screen bumps the graphics pipe up to about 5% vsync and 100%
+without:
 
 ```
 $ glxgears
@@ -471,7 +496,8 @@ ATTENTION: default value of option vblank_mode overridden by environment.
 54649 frames in 5.0 seconds = 10929.763 FPS
 ```
 
-On the internal GPU, I see it confusingly impacting radeontop at about 80 and 100%:
+On the internal GPU, I see it confusingly impacting radeontop at about 80 and
+100%:
 
 ```
 $ DRI_PRIME=1 glxgears
@@ -589,9 +615,16 @@ OpenGL ES profile version string: OpenGL ES 3.2 Mesa 22.3.6
 OpenGL ES profile shading language version string: OpenGL ES GLSL ES 3.20
 ```
 
-Hot-plugging sort of works. When I disconnect the cable, it often hangs the OS. When I insert the cable, it often hangs the OS and doesn't use the external GPU when it doesn't. Sometimes I have to restart the display with alt-printscreen-k. I verified the GPU by measuring the throughput drop with `vblank_mode=0 glxgears`. I really trust the glxgears output now.
+Hot-plugging sort of works. When I disconnect the cable, it often hangs the OS.
+When I insert the cable, it often hangs the OS and doesn't use the external GPU
+when it doesn't. Sometimes I have to restart the display with alt-printscreen-k.
+I verified the GPU by measuring the throughput drop with
+`vblank_mode=0 glxgears`. I really trust the glxgears output now.
 
-When I use the Thunderbolt cables in parallel (one for GPU, one for everything else), I get an idle performance increase with `vblank_mode=0 glxgears` and the system seems to run more smoothly on the whole (no audio or other flickers). Once, with the cables in serial, I had a second or two hiccup.
+When I use the Thunderbolt cables in parallel (one for GPU, one for everything
+else), I get an idle performance increase with `vblank_mode=0 glxgears` and the
+system seems to run more smoothly on the whole (no audio or other flickers).
+Once, with the cables in serial, I had a second or two hiccup.
 
 Two cables:
 
@@ -613,15 +646,21 @@ One cable:
 
 These are dated from the closed source driver:
 
-- Max Payne 3 runs smoothly on nearly maxed out settings. Unfortunately, the internal GPU's memory is incorrectly identified as the limit and the game forbids exceeding it.
+- Max Payne 3 runs smoothly on nearly maxed out settings. Unfortunately, the
+  internal GPU's memory is incorrectly identified as the limit and the game
+  forbids exceeding it.
 - Red Dead Redemption 2 runs smoothly with maxed out settings.
-- Cyberpunk 2077 v1.3 was pretty choppy and at 1920x1080 and it didn't seem to matter what quality. Indoor battles were smooth though. v1.5 was a lot better but still lagged periodically, especially when driving.
+- Cyberpunk 2077 v1.3 was pretty choppy and at 1920x1080 and it didn't seem to
+  matter what quality. Indoor battles were smooth though. v1.5 was a lot better
+  but still lagged periodically, especially when driving.
 - Portal runs smoothly on maxed out settings.
 - NES runs smoothly.
 
 Open-source driver:
 
-- The Ascent runs well on the ultra preset. It's playable but feels laggy and I don't know if that's the game or my system or both. Pipe is fully saturated most of the time and I see the memory at 30% ish or so.
+- The Ascent runs well on the ultra preset. It's playable but feels laggy and I
+  don't know if that's the game or my system or both. Pipe is fully saturated
+  most of the time and I see the memory at 30% ish or so.
 - [Super Patience](https://superpatience.com) runs between 55-58 FPS.
 
 ![radeontop while playing The Ascent](radeontop-the-ascent.png)
@@ -639,7 +678,8 @@ This required a reboot not just a logout.
 
 ### Inputs
 
-PS mode (MSB LED) works well. I remapped axes and then calibrated with `jstest-gtk` then persisted the state with `sudo jscal-store /dev/input/js1`.
+PS mode (MSB LED) works well. I remapped axes and then calibrated with
+`jstest-gtk` then persisted the state with `sudo jscal-store /dev/input/js1`.
 
 ### Restore
 
@@ -848,8 +888,10 @@ sudo apt install libbluray-dev libbluray2 libbluray-bdj libaacs0 libaacs-dev lib
 sudo apt install nasm yasm libfdk-aac2 libfdk-aac-dev
 ```
 
-4. Follow the directions to install ffmpeg with libfdk-aac support to a temporary directory.
-5. Follow the forum directions including installing the dependencies they specify (I couldn't get a prefix install to work).
+4. Follow the directions to install ffmpeg with libfdk-aac support to a
+   temporary directory.
+5. Follow the forum directions including installing the dependencies they
+   specify (I couldn't get a prefix install to work).
 6. Register via the GUI.
 
 If it doesn't work, you probably have the disc number wrong.
