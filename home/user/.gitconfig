@@ -52,7 +52,7 @@
 [column]
   ui = auto dense
 [credential]
-	helper = store
+	helper = /usr/share/doc/git/contrib/credential/libsecret/git-credential-libsecret
 [diff]
   renames = copies
   tool = meld # gumtree
@@ -122,5 +122,15 @@
 [includeIf "hasconfig:remote.*.url:git@github.snooguts.net:*/**"]
   path = ~/work/reddit/.gitconfig
 
+#[includeIf "gitdir:~/work/reddit/devvit"]
+#[include]
+#  path = ~/work/reddit/.gitconfig
+
 [push]
 	autoSetupRemote = true
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential

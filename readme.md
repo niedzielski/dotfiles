@@ -795,6 +795,14 @@ sudo apt install sublime-text
 # Register.
 ```
 
+### Git
+
+```bash
+sudo apt install libsecret-1-0 libsecret-1-dev gnome-keyring
+cd /usr/share/doc/git/contrib/credential/libsecret
+sudo make
+```
+
 ### Manual Downloads
 
 - [Aseprite](https://www.aseprite.org)
