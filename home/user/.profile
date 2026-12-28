@@ -55,8 +55,6 @@ export LESS=-iR
 
 export EDITOR=vim
 
-export TERM=xterm-256color
-
 # path
 set_path_prepend_dirs "$HOME/.local/bin" "$HOME/bin"
 
