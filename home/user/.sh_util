@@ -9,6 +9,8 @@ is_sh_util_init() { [ ${sh_util_init-0} -ne 0 ]; }
 
 is_sh_util_init && return
 
+# note: sourced twice for login almquist
+# shells (once by .profile, once by .shrc)
 # do not export. this variable is used to check whether the functions defined in
 # this script are available
 sh_util_init=1
@@ -151,5 +153,5 @@ glob_last() {
 }
 
 glob_last_dir() {
-  ls -1d "$@"|tail -n1
+  ls -1d "$@"|sort --version-sort|tail -n1
 }
