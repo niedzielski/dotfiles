@@ -12,14 +12,6 @@ if [ -f "$HOME/.sh_util" ]; then . "$HOME/.sh_util"; fi
 # sh
 if [ -f "$HOME/.shrc" ]; then export ENV="$HOME/.shrc"; fi
 
-# Default is:
-# if [ -n "$BASH_VERSION" ]; then
-#     # include .bashrc if it exists
-#     if [ -f "$HOME/.bashrc" ]; then
-#   . "$HOME/.bashrc"
-#     fi
-# fi
-
 set_path_prepend_dirs "$HOME/bin/binaryen/bin"
 
 # protobuf
