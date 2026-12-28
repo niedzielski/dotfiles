@@ -29,3 +29,5 @@ keybind = ctrl+delete=esc:d
 # fullscreen on F11, freeing Ctrl+Enter for Claude Code, where it sends right away.
 keybind = ctrl+enter=unbind
 keybind = f11=toggle_fullscreen
+# paste on Ctrl+V too, so Hex can paste here. only with text to paste, so Claude Code still gets it for images.
+keybind = performable:ctrl+v=paste_from_clipboard
