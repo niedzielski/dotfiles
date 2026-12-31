@@ -21,6 +21,9 @@ working-directory = home
 window-width = 96
 window-height = 40
 
+# 500 MB scrollback.
+scrollback-limit-bytes = 500000000
+
 # when i reply to a prompt, don't scroll.
 scroll-to-bottom = no-keystroke
 
