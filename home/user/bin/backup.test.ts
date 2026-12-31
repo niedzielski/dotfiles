@@ -593,10 +593,18 @@ test('an interrupted copy is no backup, and the next run picks it up', () => {
 test("ctrl-c doesn't lose the errors so far", () => {
   using box = new Box()
   box.write('tmp/system-diagnostics/rsync.text', 'old')
-  box.fake('rsync', 'echo "read error" >&2; kill -INT $PPID')
+  box.fake('rsync', 'echo "read error" >&2; /usr/bin/sleep .5; kill -INT $PPID')
   expect(box.run().code).toBe(null)
   const errors = box.home('tmp/system-diagnostics/rsync.text')
   expect(readFileSync(errors, 'utf8')).toBe('read error\n')
+})
+
+test('shows errors during the copy, not only after it', () => {
+  using box = new Box()
+  // killed before the copy ends, so only the live output can have it.
+  box.fake('rsync', 'echo "read error" >&2; /usr/bin/sleep .5; kill -9 $PPID')
+  expect(box.run().out).toContain('read error')
+  expect(box.backups).toStrictEqual([])
 })
 
 test('asks before keeping a backup with an unreadable file', () => {

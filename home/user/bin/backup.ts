@@ -9,7 +9,13 @@
 // eg, back up then check it:
 //
 //   backup.ts --no-detach && time backup.ts diff &> ~/desk/diff.text
-import {existsSync, readdirSync, readFileSync, readSync} from 'node:fs'
+import {
+  appendFileSync,
+  existsSync,
+  readdirSync,
+  readFileSync,
+  readSync
+} from 'node:fs'
 import {homedir} from 'node:os'
 import {createInterface} from 'node:readline'
 import {Readable} from 'node:stream'
@@ -202,7 +208,6 @@ async function backup(after: 'Detach' | 'NoDetach'): Promise<void> {
     if (last) await $`btrfs subvolume snapshot ${outDir}/${last} ${next}`
     else await $`btrfs subvolume create ${next}`
 
-  // rsync writes its errors here as it goes, so ctrl-c doesn't lose them.
   const errorsPath = `${diagnosticsDir}/rsync.text`
   await Bun.write(errorsPath, '')
 
@@ -214,7 +219,7 @@ async function backup(after: 'Detach' | 'NoDetach'): Promise<void> {
   // - extended attributes that only root can write, such as a program's
   //   capabilities. rsync skips them without saying so.
   // - creation dates, which Linux can't set.
-  const rsync = Bun.spawnSync(
+  const rsync = Bun.spawn(
     [
       'rsync',
       ...rsyncArgs,
@@ -234,9 +239,17 @@ async function backup(after: 'Detach' | 'NoDetach'): Promise<void> {
       ...srcs,
       next
     ],
-    {stdio: ['inherit', 'inherit', Bun.file(errorsPath)]}
+    {stdio: ['inherit', 'inherit', 'pipe']}
   )
+  // show and save errors as they happen, since a copy can take hours and ctrl-c
+  // shouldn't lose them.
+  for await (const bin of rsync.stderr) {
+    process.stderr.write(bin)
+    appendFileSync(errorsPath, bin)
+  }
+  await rsync.exited
   const errors = readFileSync(errorsPath)
+  // again, together, since hours of progress may have scrolled past.
   process.stderr.write(errors)
   await $`sync --file-system ${next}`
   checkDisk(disk.uuid)
