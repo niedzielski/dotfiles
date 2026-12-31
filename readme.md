@@ -148,10 +148,43 @@ I tried the desk keyboard tray. I liked the extra dimension but ultimately it wa
 5. Check Grub options.
 6. Take screenshot of launcher.
 7. Copy files to two disks: `cd / && tarpipe /media/user/disk/home home`.
-8. Backup with rsync too: `backup`. To-do: checksum tally as I go.
+8. Backup with rsync too: `backup.ts`. see [Backup Disk](#backup-disk-config).
 9. Download the latest [Debian stable release](https://cdimage.debian.org/images/release/12.0.0/amd64/iso-bd) and check `md5sum *.iso`.
 10. Copy to USB thumbdrive (not SD Card): `time sudo sh -c 'cat > /dev/sdX' < debian-live-12.0.0-amd64-gnome.iso`. I use `gnome-disks` to unmount any preexisting partitions.
 11. Review [the release notes](https://www.debian.org/releases/bookworm/amd64/release-notes).
+
+### Backup Disk Config
+
+**this erases the disk.** use an SSD, on a USB 3 port or faster.
+
+1. find the disk, and replace `sdX` below with its name:
+   `lsblk --output NAME,SIZE,MODEL,LABEL,MOUNTPOINTS`.
+2. unmount it in Files, then encrypt and format it:
+
+   ```bash
+   sudo cryptsetup luksFormat --type=luks2 /dev/sdX &&
+   sudo cryptsetup open /dev/sdX pack &&
+   sudo mkfs.btrfs --label=pack /dev/mapper/pack &&
+   sudo cryptsetup close pack && echo ok
+   ```
+
+3. save the encryption header to the laptop, and again whenever the password
+   changes. if the disk's own copy is damaged, everything on it is lost without
+   this one. `chown` it, since `backup.ts` copies all of home, and can't read
+   root's files:
+
+   ```bash
+   cd ~/tmp/system-diagnostics &&
+   sudo cryptsetup luksHeaderBackup /dev/sdX --header-backup-file=pack.luks &&
+   sudo chown "$USER:$USER" pack.luks && echo ok
+   ```
+
+4. unplug the disk, plug it back in, and unlock it, then:
+
+   ```bash
+   sudo chown "$USER:$USER" /media/user/pack &&
+   mkdir /media/user/pack/archive && echo ok
+   ```
 
 ## Install
 
@@ -705,7 +738,8 @@ sudo apt update &&
 sudo apt upgrade &&
 sudo apt dist-upgrade &&
 sudo apt install \
-  bash-completion build-essential chromium command-not-found curl diffpdf \
+  bash-completion btrfs-progs build-essential chromium command-not-found curl \
+  diffpdf \
   docker-compose entr flac flatpak fontforge fonts-roboto git \
   gnome-power-manager gnome-screenshot gpick gthumb htop imagemagick inkscape \
   jstest-gtk libimage-exiftool-perl lm-sensors lshw meld mpv picard pigz potrace \
