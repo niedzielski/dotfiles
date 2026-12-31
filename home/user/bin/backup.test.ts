@@ -709,7 +709,7 @@ for (const cmd of ['gnome-screenshot', 'dpkg', 'code'])
 test('lists other diagnostics that fail, and carries on', () => {
   using box = new Box()
   const run = box.run()
-  expect(run.out).toMatch(/these diagnostics failed: snap, /)
+  expect(run.out).toMatch(/these diagnostics failed: npm, /)
   expect(run.code).toBe(0)
 })
 
