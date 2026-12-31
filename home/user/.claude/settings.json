@@ -89,6 +89,7 @@
   },
   "outputStyle": "Concise",
   "viewMode": "focus",
+  "autoScrollEnabled": false,
   "feedbackSurveyRate": 0,
   "autoUpdatesChannel": "stable",
   "autoMemoryEnabled": false,
