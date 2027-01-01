@@ -981,6 +981,15 @@ gsettings get org.freedesktop.Tracker3.Miner.Files crawling-interval && gsetting
 tracker3 reset -sr
 ```
 
+### Autoscroll
+
+click the middle button, move the mouse to scroll, and click again to stop. GNOME only does this for trackballs, so first install `etc/udev/rules.d/99-mouse.rules` from 609d89e, which makes it treat mice as trackballs.
+
+```bash
+gsettings get org.gnome.desktop.peripherals.trackball scroll-wheel-emulation-button && gsettings set org.gnome.desktop.peripherals.trackball scroll-wheel-emulation-button 2
+gsettings get org.gnome.desktop.peripherals.trackball scroll-wheel-emulation-button-lock && gsettings set org.gnome.desktop.peripherals.trackball scroll-wheel-emulation-button-lock true
+```
+
 ## License (AGPLv3)
 
 © Stephen Niedzielski.
