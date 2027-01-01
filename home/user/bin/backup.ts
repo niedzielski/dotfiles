@@ -9,6 +9,11 @@
 // eg, back up then check it:
 //
 //   backup.ts --no-detach && time backup.ts diff &> ~/desk/diff.text
+//
+//   backup=/media/user/pack/archive/archive-2026-12-31-17-05
+//   time for dir in /home/user /etc /usr; do
+//     diff --recursive --brief --no-dereference --exclude=node_modules "$backup$dir" "$dir"
+//   done &> ~/desk/diff.text
 import {
   appendFileSync,
   existsSync,
