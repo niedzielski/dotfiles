@@ -642,6 +642,12 @@ for (const row of [
     expect(run.code).toBe(row.want ? 0 : 1)
   })
 
+test('says how long it took', () => {
+  using box = new Box()
+  box.fake('rsync', '/usr/bin/sleep 1')
+  expect(box.run().out).toMatch(/is complete\. it took 00:00:0[1-9]\./)
+})
+
 test("each backup has its own copy's errors", () => {
   using box = new Box()
   // read after `tmp/` is copied.

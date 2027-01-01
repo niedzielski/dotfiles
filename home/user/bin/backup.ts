@@ -196,6 +196,7 @@ async function backup(after: 'Detach' | 'NoDetach'): Promise<void> {
   if (start == null || !/^(?:y|yes)?$/i.test(start))
     throw Error('nothing was backed up.')
 
+  const startMillis = performance.now()
   await saveDiagnostics()
 
   // shares every file with the last backup, so only changes are written.
@@ -267,7 +268,11 @@ async function backup(after: 'Detach' | 'NoDetach'): Promise<void> {
   await $`btrfs subvolume snapshot -r ${next} ${done}`
 
   await $`df --human-readable ${outDir}`
-  console.log(`\n${result}\n`)
+  // hours, minutes, and seconds. starts over after a day.
+  const took = new Date(performance.now() - startMillis)
+    .toISOString()
+    .slice(11, 19)
+  console.log(`\n${result} it took ${took}.\n`)
   if (after === 'NoDetach') return
   try {
     await detach(disk.path)
