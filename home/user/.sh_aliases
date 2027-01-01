@@ -9,7 +9,7 @@ if [ -t 0 ] && [ -z "${AI_AGENT:-}${CLAUDECODE:-}" ]; then
 
   alias cp=cp\ -ai # prompt on overwrite, preserve all
 
-  alias ls='eza --accessed --all --binary --changed --classify --color-scale --extended --group-directories-first --header --icons --long --modified --smart-group --time-style=iso'
+  alias ls='eza --all --binary --changed --classify --color-scale --extended --group-directories-first --header --icons --long --smart-group --time-style=iso'
 
   alias mv=mv\ -i # prompt on overwrite
 
