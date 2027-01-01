@@ -266,6 +266,8 @@ async function backup(after: 'Detach' | 'NoDetach'): Promise<void> {
   // named only once it's complete, and read-only, so nothing changes it by
   // accident.
   await $`btrfs subvolume snapshot -r ${next} ${done}`
+  // kept, but not a success, so `backup.ts && …` stops.
+  if (rsync.exitCode === 23) process.exitCode = 1
 
   await $`df --human-readable ${outDir}`
   // hours, minutes, and seconds. starts over after a day.

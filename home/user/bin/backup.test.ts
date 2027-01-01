@@ -619,7 +619,8 @@ test('asks before keeping a backup with an unreadable file', () => {
   const yes = box.run([], '\ny\n')
   expect(yes.out).toContain('the backup has problems.')
   expect(yes.out).not.toContain('the backup is complete')
-  expect(yes.code).toBe(0)
+  expect(yes.out).toContain('safe to unplug.\n')
+  expect(yes.code).toBe(1)
   expect(box.backups.join()).toMatch(/^archive-[\d-]{16}-bad$/)
 })
 
@@ -637,10 +638,17 @@ for (const row of [
     using box = new Box()
     box.write('secret', 'secret')
     chmodSync(box.home('secret'), 0)
-    const run = box.run([], `\n${row.keys}\n`)
+    expect(box.run([], `\n${row.keys}\n`).code).toBe(1)
     expect(box.backups.length).toBe(row.want)
-    expect(run.code).toBe(row.want ? 0 : 1)
   })
+
+test('a bad backup fails with --no-detach too', () => {
+  using box = new Box()
+  box.write('secret', 'secret')
+  chmodSync(box.home('secret'), 0)
+  expect(box.run(['--no-detach'], '\ny\n').code).toBe(1)
+  expect(box.backups.join()).toEndWith('-bad')
+})
 
 test('says how long it took', () => {
   using box = new Box()
