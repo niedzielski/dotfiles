@@ -57,7 +57,7 @@ this requires a reboot not just a logout.
 4. decompress backup:
    `time tar --extract --file=/media/user/disk/home-2016-01-01-00-00-00-000000000.tar.gz --use-compress-program=pigz && echo ok`.
 5. Load GNOME settings from [`gnome.ini`](gnome.ini):
-   `dconf load / < ~/work/oidoid/dotfiles/gnome.ini && echo ok`.
+   `dconf load / < oidoid/dotfiles/gnome.ini && echo ok`.
 
 ### APT
 
