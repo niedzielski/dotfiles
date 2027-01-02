@@ -60,6 +60,203 @@ to use a partner discount.
 I don't use the builtin display when at my desk. I usually have my two monitors
 connected but leave the drawing tablet off except when illustrating.
 
+### Threadripper PC
+
+I built this desktop in 2024:
+
+- CPU: AMD Ryzen Threadripper 7970X.
+- CPU cooler: [Noctua NH-U14S TR5-SP6](https://noctua.at/en/nh-u14s-tr5-sp6) with
+  two [NF-A15 HS-PWM chromax.black.swap](https://noctua.at/en/products/fan/nf-a15-hs-pwm-chromax-black-swap)
+  fans and an NA-HC6 chromax.black heatsink cover.
+- Motherboard: [ASUS Pro WS TRX50-SAGE WIFI](https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi/).
+- RAM: 192 GB (4 x 48 GB) [G.Skill Zeta R5 Neo DDR5-6400, F5-6400R3239G48GQ4-ZR5NK](https://www.gskill.com/specification/400/409/1704705779/F5-6400R3239G48GQ4-ZR5NK-Specification).
+- Storage: 4 x 4 TB Crucial T705 PCIe Gen5 NVMe M.2 SSDs, CT4000T705SSD3, in ZFS
+  RAID-Z1.
+- M.2 card: [ASUS Hyper M.2 x16 Gen5 Card](https://www.asus.com/us/motherboards-components/motherboards/accessories/hyper-m-2-x16-gen5-card).
+- USB4 card: [ASUS USB4 PCIe Gen4 Card](https://www.asus.com/us/motherboards-components/motherboards/accessories/usb4-pcie-gen4-card/).
+- TPM: [ASUS TPM-SPI](https://www.asus.com/motherboards-components/motherboards/accessories/tpm-spi/).
+- GPU: [AMD Radeon RX 6900 XT](https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6900-xt.html).
+- Power supply: [Corsair HX1500i, CP-9020261-NA](https://www.corsair.com/us/en/p/psu/cp-9020261-na/hx1500i-fully-modular-ultra-low-noise-platinum-atx-1500-watt-pc-power-supply-cp-9020261-na).
+- Case: [Fractal Design North XL](https://www.fractal-design.com/products/cases/north/north-xl/),
+  tinted tempered glass.
+- Case fans: 7 x [Noctua NF-S12A PWM chromax.black.swap](https://noctua.at/en/products/fan/nf-s12a-pwm-chromax-black-swap).
+
+These are my rough setup notes, for Debian Bookworm with its root on ZFS, then
+part research and BIOS changes. Each `SERIAL` is a drive's serial number:
+
+```text
+--- zfs setup downloaded that live disk
+https://cdimage.debian.org/images/release/current-live/amd64/iso-hybrid/
+
+https://openzfs.github.io/openzfs-docs/Getting%20Started/Debian/Debian%20Bookworm%20Root%20on%20ZFS.html
+
+boot live disk enable non-free software x2 sudo apt install debootstrap gdisk
+zfsutils-linux
+
+ls -la /dev/disk/by-id DISK0=/dev/disk/by-id/nvme-CT4000T705SSD3_SERIAL0;
+DISK1=/dev/disk/by-id/nvme-CT4000T705SSD3_SERIAL1;
+DISK2=/dev/disk/by-id/nvme-CT4000T705SSD3_SERIAL2;
+DISK3=/dev/disk/by-id/nvme-CT4000T705SSD3_SERIAL3 sudo sgdisk -n2:1M:+1G
+-t2:EF00 $DISK0 sudo sgdisk -n2:1M:+1G -t2:EF00 $DISK1 sudo sgdisk -n2:1M:+1G
+-t2:EF00 $DISK2 sudo sgdisk -n2:1M:+1G -t2:EF00 $DISK3
+
+sudo sgdisk -n3:0:+1G -t3:BF01 $DISK0 sudo sgdisk -n3:0:+1G -t3:BF01 $DISK1 sudo
+sgdisk -n3:0:+1G -t3:BF01 $DISK2 sudo sgdisk -n3:0:+1G -t3:BF01 $DISK3
+
+sudo sgdisk -n4:0:0 -t4:BF00 $DISK0 sudo sgdisk -n4:0:0 -t4:BF00 $DISK1 sudo
+sgdisk -n4:0:0 -t4:BF00 $DISK2 sudo sgdisk -n4:0:0 -t4:BF00 $DISK3
+
+sudo zpool create\
+-o ashift=12\
+-o autotrim=on\
+-o compatibility=grub2\
+-o cachefile=/etc/zfs/zpool.cache\
+-O devices=off\
+-O acltype=posixacl -O xattr=sa\
+-O compression=lz4\
+-O normalization=formD\
+-O relatime=on\
+-O canmount=off -O mountpoint=/boot -R /mnt\
+bpool raidz1 ${DISK0}-part3 ${DISK1}-part3 ${DISK2}-part3 ${DISK3}-part3
+
+i am just trying zfs native encryption zfs raidz1 config
+
+sudo zpool create\
+-o ashift=12\
+-o autotrim=on\
+-O encryption=on -O keylocation=prompt -O keyformat=passphrase\
+-O acltype=posixacl -O xattr=sa -O dnodesize=auto\
+-O compression=lz4\
+-O normalization=formD\
+-O relatime=on\
+-O canmount=off -O mountpoint=/ -R /mnt\
+rpool raidz1 ${DISK0}-part4 ${DISK1}-part4 ${DISK2}-part4 ${DISK3}-part4
+
+sudo zfs create -o canmount=off -o mountpoint=none rpool/ROOT sudo zfs create -o
+canmount=off -o mountpoint=none bpool/BOOT
+
+sudo zfs create -o canmount=noauto -o mountpoint=/ rpool/ROOT/debian sudo zfs
+mount rpool/ROOT/debian
+
+sudo zfs create -o mountpoint=/boot bpool/BOOT/debian
+
+sudo zfs create rpool/home sudo zfs create -o mountpoint=/root rpool/home/root
+sudo chmod 700 /mnt/root sudo zfs create -o canmount=off rpool/var sudo zfs
+create -o canmount=off rpool/var/lib sudo zfs create rpool/var/log sudo zfs
+create rpool/var/spool
+
+sudo zfs create rpool/var/lib/AccountsService sudo zfs create
+rpool/var/lib/NetworkManager
+
+sudo zfs create -o com.sun:auto-snapshot=false rpool/var/lib/docker
+
+sudo zfs create -o com.sun:auto-snapshot=false rpool/tmp sudo chmod 1777
+/mnt/tmp
+
+sudo mkdir /mnt/run sudo mount -t tmpfs tmpfs /mnt/run sudo mkdir /mnt/run/lock
+
+sudo debootstrap bookworm /mnt
+
+sudo mkdir /mnt/etc/zfs sudo cp /etc/zfs/zpool.cache /mnt/etc/zfs/
+
+sudo hostname desktop hostname|sudo tee /mnt/etc/hostname sudo vim
+/mnt/etc/hosts add 127.0.1.1 desktop sudo vim /mnt/etc/network/interfaces.d/eno2
+auto eno2 iface eno2 inet dhcp sudo vim /mnt/etc/apt/sources.list
+
+sudo mount --make-private --rbind /dev /mnt/dev sudo mount --make-private
+--rbind /proc /mnt/proc sudo mount --make-private --rbind /sys /mnt/sys sudo
+chroot /mnt /usr/bin/env DISK=$DISK bash --login
+
+apt update apt install console-setup locales dpkg-reconfigure locales tzdata
+keyboard-configuration console-setup I don't know if this was necessary or
+possibly hazardous. I did hti slater because I saw missign LC_LOCAL warnings. it
+asked many questions. I selected en_US.UTF-8 UTF-8 and defaults for everything
+else. apt install dpkg-dev linux-headers-generic linux-image-generic apt install
+zfs-initramfs echo REMAKE_INITRD=yes > /etc/dkms/zfs.conf
+
+apt install systemd-timesyncd
+
+DISK0=/dev/disk/by-id/nvme-CT4000T705SSD3_SERIAL0;
+DISK1=/dev/disk/by-id/nvme-CT4000T705SSD3_SERIAL1;
+DISK2=/dev/disk/by-id/nvme-CT4000T705SSD3_SERIAL2;
+DISK3=/dev/disk/by-id/nvme-CT4000T705SSD3_SERIAL3 apt install dosfstools
+mkdosfs -F 32 -s 1 -n EFI ${DISK0}-part2
+mkdir /boot/efi
+echo /dev/disk/by-uuid/$(blkid -s UUID -o value ${DISK0}-part2)\
+/boot/efi vfat defaults 0 0 >> /etc/fstab mount /boot/efi apt install --yes
+grub-efi-amd64 shim-signed apt purge --yes os-prober
+
+passwd
+
+vim /etc/systemd/system/zfs-import-bpool.service
+
+apt install --yes popularity-contest
+
+grub-probe /boot
+
+update-initramfs -c -k all
+
+vim /etc/default/grub
+
+update-grub
+
+grub-install --target=x86_64-efi --efi-directory=/boot/efi\
+--bootloader-id=debian --recheck --no-floppy
+
+mkdir /etc/zfs/zfs-list.cache touch /etc/zfs/zfs-list.cache/bpool touch
+/etc/zfs/zfs-list.cache/rpool zed -F &
+
+cat /etc/zfs/zfs-list.cache/bpool cat /etc/zfs/zfs-list.cache/rpool fg ctrl-c
+
+sed -Ei "s|/mnt/?|/|" /etc/zfs/zfs-list.cache/*
+
+zfs snapshot bpool/BOOT/debian@install zfs snapshot rpool/ROOT/debian@install
+
+exit
+
+sudo mount | grep -v zfs | tac | awk '/\/mnt/ {print $3}' |\
+xargs -i{} sudo umount -lf {} sudo zpool export -a
+
+this fails for rpool, mounting it on boot will fail and you will need to zpool
+import -f rpool, then exit in the initramfs prompt.
+
+https://openzfs.github.io/openzfs-docs/Getting%20Started/Debian/Debian%20Bookworm%20Root%20on%20ZFS.html#step-6-first-boot
+
+change managed to true $ cat /etc/NetworkManager/NetworkManager.conf
+───────┬────────────────────────────────────────────────────────────────────────────────────────
+│ File: /etc/NetworkManager/NetworkManager.conf
+───────┼────────────────────────────────────────────────────────────────────────────────────────
+1 │ [main] 2 │ plugins=ifupdown,keyfile 3 │ 4 │ [ifupdown] 5 │ managed=true
+───────┴────────────────
+
+My system configuration.
+https://www.passmark.com/baselines/V11/display.php?id=506742306850
+
+try to write up process on dotfiles or blog see notes in threadripper-pc.text
+watche a lot of youtube videos used cpubenchmark.net a lot
+https://ncc.noctua.at/cpus/model/Ryzen-Threadripper-7970X-cpu-1765 intersection
+with https://ncc.noctua.at/motherboards/model/ASUS-Pro-WS-TRX50-SAGE-WIFI-5998
+and favoring airflow towards the backpanel with intake from the side or top
+expored cpu cooler replacement fans but these are hte quiuest for this airflow
+https://www.quietpc.com/casefans which aligns to the cooling recommendation from
+noctua for this chip and motherboard looked a lot at the motherboard manual and
+the manuals of the case, tried to imagine delivery compared fans at
+https://noctua.at/en/products/fan?connector=12&voltage=12 there were so many
+references I had to consult, often in Reddit, forums, and non-manual / datasheet
+sources that I couldn't capture it all.
+
+sudo apt install firmware-amd-graphics sudo apt install firmware-linux
+firmware-linux-free firmware-linux-nonfree sudo apt install command-not-found
+sudo apt install mesa-utils htop radeontop
+
+BIOS changes upgrade set date and time clear secure boot keys secure boot mode
+to custom perform q-fan tuning enable USB4 add-on card support set PCIEx16 G5 to
+PCIE RAID mode enable discrete TPM set Ai Overclock Tuiner to EXPO I do a
+memtest86, do the big test and the benchmark. big test took more than 8 hours
+but less than 24. time find home -type f -print0 | du -sc --apparent-size
+--files0-from=- | tail -n 1
+```
+
 ### External GPU
 
 - [AMD Radeon RX 6900 XT Graphics processing unit](https://www.amd.com/en/direct-buy/5458372200/us)
