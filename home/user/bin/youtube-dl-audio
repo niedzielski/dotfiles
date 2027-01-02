@@ -2,8 +2,24 @@
 
 case $- in *i*) :;; *) set -eu; set -o pipefail 2>/dev/null | :;; esac
 
+# saves audio in its original format. for a playlist, skipping what's already
+# in archive.text:
+#
+#   youtube-dl-audio \
+#     --download-archive=archive.text \
+#     --output='%(playlist_index)s - (%(uploader)s) %(title)s.%(ext)s' \
+#     --write-info-json \
+#     --yes-playlist \
+#     <url>
 youtube-dl-audio() {
-  yt-dlp --audio-format best --audio-quality 0 -wqxo "$(youtube-dl -qe "$1").mp3" "$1"
+  yt-dlp \
+    --audio-quality=0 \
+    --extract-audio \
+    --no-overwrites \
+    --no-playlist \
+    --output='%(title)s.%(ext)s' \
+    --quiet \
+    "$@"
 }
 
 # ------------------------------------------------------------------------------
